@@ -1,0 +1,86 @@
+{
+  "CN01": {
+    "title": "相对换手",
+    "family": "turnover",
+    "formula": "cs_rank(ts_mean(turnover,5)/ts_mean(turnover,60))",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN02": {
+    "title": "换手稳定性",
+    "family": "turnover",
+    "formula": "cs_rank(-ts_std(turnover,20))",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN03": {
+    "title": "行业相对换手",
+    "family": "crowding",
+    "formula": "group_rank(turnover/ts_mean(turnover,20),industry)",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN04": {
+    "title": "行业拥挤反转",
+    "family": "crowding",
+    "formula": "group_rank(turnover/ts_mean(turnover,20),industry)*group_rank(1-close/delay(close,3),industry)",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN05": {
+    "title": "涨停频次",
+    "family": "limit",
+    "formula": "ts_sum(close_at_upper,20)",
+    "source": "hs300-local@1",
+    "channel": "event"
+  },
+  "CN06": {
+    "title": "跌停后恢复",
+    "family": "limit",
+    "formula": "ts_sum(delay(close_at_lower,1)*returns,20)",
+    "source": "hs300-local@1",
+    "channel": "event"
+  },
+  "CN07": {
+    "title": "隔夜减日内",
+    "family": "timing",
+    "formula": "cs_rank(ts_sum(overnight_return-intraday_return,5))",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN08": {
+    "title": "隔夜日内联动",
+    "family": "timing",
+    "formula": "cs_rank(ts_corr(overnight_return,intraday_return,20))",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN09": {
+    "title": "非流动性压力",
+    "family": "liquidity",
+    "formula": "cs_rank(ts_mean(abs(returns)/amount,5)/ts_mean(abs(returns)/amount,60))",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN10": {
+    "title": "拥挤下行风险",
+    "family": "liquidity",
+    "formula": "-cs_rank(turnover/ts_mean(turnover,20))*cs_rank(ts_mean(minimum(returns,0)*minimum(returns,0),20))",
+    "source": "hs300-local@1",
+    "channel": "continuous"
+  },
+  "CN11": {
+    "title": "GTJA 001 量价背离",
+    "family": "price_volume",
+    "formula": "-ts_corr(cs_rank(delta(log_volume,1)),cs_rank(intraday_return),6)",
+    "source": "GTJA/1",
+    "channel": "continuous"
+  },
+  "CN12": {
+    "title": "GTJA 002 收盘位置变化",
+    "family": "candle",
+    "formula": "-delta(((close-low)-(high-close))/(high-low),1)",
+    "source": "GTJA/2",
+    "channel": "continuous"
+  }
+}

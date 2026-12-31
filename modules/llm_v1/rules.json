@@ -1,0 +1,14 @@
+{
+  "id": "hs300-5c1-v1",
+  "legacy_decisions": "9a1951b1b94dbff2a0dbef1cb199089d1a140e64d1e30bd9df1f8f6d9075a2c7",
+  "review_windows": 3,
+  "signals": 40,
+  "purge": 2,
+  "fee_bp": 5,
+  "primary": "locked",
+  "sensitivity": "split",
+  "R2a": "veto opposite directional votes",
+  "R2b": "majority positive, strictly positive weighted leave-one-out, pooled exposure and drawdown gates",
+  "fallback": "prior",
+  "tie": "median_net,lower_traded,plan_id"
+}

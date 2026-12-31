@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5C.2 · 沪深300 替换审核</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#162e32;font-family:system-ui,"Microsoft YaHei",sans-serif;margin:0}main{max-width:1100px;margin:32px auto;padding:0 18px}header{background:#0b3439;color:#eef8eb;border-radius:16px;padding:28px}h1{margin:6px 0 14px;font-size:29px}h2{font-size:19px;margin:8px 0 14px}small,footer{color:#5a6d70;font-size:13px;line-height:1.8}header small{color:#8ae2c6;letter-spacing:2px}section{background:#fff;border:1px solid #e0e7e6;padding:19px;border-radius:13px;margin:16px 0;overflow:auto}
+table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:10px 9px;border-bottom:1px solid #eef1f2;text-align:right;white-space:nowrap}th{color:#657478;font-size:12px}th:first-child,td:first-child{text-align:left}td.plus{color:#007363}td.minus{color:#b34634}select,input{padding:6px;background:white;border-radius:6px;border:1px solid #cdd8d4}svg{width:100%;min-width:650px}label{display:inline-block;font-size:14px;margin:4px 16px 6px 0}#rows{max-height:410px;overflow:auto}a{color:#116d64}p{line-height:1.7;font-size:14px;margin:6px 0}button{border:none;background:none;font:inherit;cursor:pointer}
+</style><main><header><small>FACTOR EVOLUTION　 /　 5C.2</small><h1>沪深300 · 每次替换值得吗？</h1><div id="lead"></div></header>
+<section><h2>连续组合收益</h2><label>成交成本 <select id="cost"><option value="1">每边 5 bp</option><option value="2">仅扣公开规费</option><option value="3">每边 10 bp</option><option value="4">毛收益</option></select></label><div id="legend"></div>
+<svg viewBox="0 0 960 305" id="chart"></svg><div id="performance"></div>
+<small>图表单位为 bp。曲线按单侧固定本金逐日相加，折内连续持仓，折间重启。切换成本只重新计价，保持选择不变。错替和误拒始终按 5 bp 同期独立开户比较。完全重合的曲线可单独勾选。</small></section>
+<section><h2>模型增量与开销</h2><div id="model"></div><p id="settlement"></p><div id="disagreements"></div></section>
+<section><h2>按期查看选择</h2><div id="choices"></div><small>每个单元格为实际选择及单独从空仓开始相对 B0 的日均净差。与上方连续持仓的增量有区别。</small></section>
+<section><h2>合格候选库</h2><label>筛选 <input id="query" placeholder="输入父因子，如 CN08"></label><label><select id="outcome"><option value="">全部结果</option><option value="win">正确替换</option><option value="loss">错误替换</option><option value="tie">持平</option></select></label><label><input type="checkbox" id="short">仅看入围</label><span id="count"></span><div id="rows"></div></section>
+<footer>2024–2025 年已见历史，479 个信号日。动态沪深300头尾各两成，次日开盘成交，次次日开盘估值。假定可借券，不含末日强平、真实借券和冲击费用。候选跨期重复，同期共享市场风险。<br><a href="cases.csv">案例表</a>　<a href="audit.csv">审核记录</a>　<a href="../../../docs/module5c2.md">实验方法</a></footer></main>
+<script>
+const d=/*PAYLOAD*/;const $=id=>document.getElementById(id), arms=Object.keys(d.daily), colors=['#587280','#9c6000','#7066d3','#2280b1','#dc5739','#008771'],fmt=x=>(+x).toFixed(3),f=x=>(+x).toFixed(2),cl=x=>x>0?'plus':x<0?'minus':'',num=x=>'<td class="'+cl(x)+'">'+fmt(x)+'</td>',table=(heads,rows)=>'<table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(x=>'<tr>'+x+'</tr>').join('')+'</tbody></table>';
+const s=d.report, a=s.arms, p=s.pool;
+$('lead').textContent=p.cases+' 个合格候选期次　/　'+p.positive+' 个正增量　/　'+p.negative+' 个负增量　/　'+p.plans+' 种计划　/　'+s.shortlist.cases+' 个入围期次';
+$('legend').innerHTML=arms.map((k,i)=>'<label style="color:'+colors[i]+'"><input type="checkbox" checked id="line'+k+'">'+k+'</label>').join('');
+function draw(){let curves={},lo=0,hi=1,rows=[],cost=+$('cost').value;for(let k of arms){let sum=0,peak=0,dd=0;curves[k]=d.daily[k].map(t=>{sum+=t[cost];peak=Math.max(peak,sum);dd=Math.max(dd,peak-sum);return sum});if($('line'+k).checked){lo=Math.min(lo,...curves[k]);hi=Math.max(hi,...curves[k])}
+rows.push('<td>'+k+'</td><td>'+a[k].replace+'</td><td>'+a[k].wrong+'</td><td>'+a[k].missed+'</td>'+num(sum/479)+num(sum)+'<td>'+f(dd)+'</td>')}
+$('performance').innerHTML=table(['策略','替换','错替','误拒','日均 bp','累计 bp','回撤 bp'],rows)
+let Y=x=>258-(x-lo)/(hi-lo)*236,X=i=>76+i*858/478,svg='';
+for(let j=0;j<=4;j++){let v=lo+(hi-lo)*j/4;svg+='<path stroke="#e4e9e6" d="M76 '+Y(v)+'H934"/><text x="69" y="'+(Y(v)+4)+'" text-anchor="end" font-size="12">'+Math.round(v)+'</text>'}
+for(let j of [0,115,238,359,478])svg+='<text font-size="12" text-anchor="middle" x="'+X(j)+'" y="286">'+d.daily.B0[j][0].slice(0,7)+'</text>';
+arms.forEach((k,i)=>{if($('line'+k).checked)svg+='<polyline points="'+curves[k].map((x,j)=>X(j)+','+Y(x)).join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="1.8"/>'});$('chart').innerHTML=svg}
+$('cost').onchange=draw;$('legend').onchange=draw;draw();
+if(s.fees){let g=s.fees,delta=a.L1.vs.L0;
+$('model').innerHTML='<p>5 bp 下历史经验的日均增量 L1 − L0 为 '+fmt(delta.net_bp)+' bp，共 '+delta.different_days+' 日净损益有差。</p>'+table(['渠道','请求','合法','命中输入','未命中输入','输出','应计元'],Object.entries(g.by_arm).map(([k,v])=>'<td>'+k+'</td>'+[v.calls,v.valid,v.hit,v.miss,v.output,v.tariff_cny].map(x=>'<td>'+x+'</td>').join('')))+'<p>全批次用量应计 ¥'+g.tariff_cny+'。'+(g.exclusive_balance_change?'账户现金减少 ¥'+g.exclusive_balance_change.cash_debit_cny+'，赠金减少 ¥'+g.exclusive_balance_change.credit_debit_cny+'。':'缺少余额差。')+'按组仅列应计费用。</p>'}else $('model').textContent='本页当前只有四组离线对照。';
+$('choices').innerHTML=table(['时期',...arms],d.picks.filter(x=>x.arm==='B0').map(r=>'<td>'+r.period+'</td>'+arms.map(k=>{let v=d.picks.find(x=>x.arm===k&&x.period===r.period);return '<td class="'+cl(+v.net_delta_fresh)+'">'+v.seat+(v.seat==='KEEP'?'':' '+f(v.net_delta_fresh))+'</td>'}).join('')));
+function filter(){let v=d.cases.filter(r=>r.seat.toLowerCase().includes($('query').value.toLowerCase())&&(!$('outcome').value||$('outcome').value===r.label)&&(!$('short').checked||r.shortlist==='True'));$('count').textContent=v.length+' 条';$('rows').innerHTML=table(['首日','父因子','动作','参数','入围','训练净差','留后净差','规费净差','压力净差'],v.map(x=>[x.first,x.seat,x.action,x.parameter,x.shortlist==='True'?'是':'否'].map(y=>'<td>'+y+'</td>').join('')+[x.training_net,x.delta,x.public_delta,x.stress_delta].map(num).join('')))}
+if(s.fees){
+ $('settlement').textContent=s.fees.cash_paid_cny!==null?'账单实付 ¥'+s.fees.cash_paid_cny:'现金实付待核。余额差与应计费未核平，不能按零费用处理。';
+ let changed=d.picks.filter(x=>x.arm==='L1').map(x=>[x,d.picks.find(y=>y.arm==='L0'&&y.period===x.period)]).filter(([x,y])=>x.pick!==y.pick);
+ $('disagreements').innerHTML='<p>24 期中有 '+changed.length+' 期历史信息改变了选择。以下为独立开户、相对 B0 的日均净差。</p>'+table(['分歧期','L0 选择','L0 净差','L1 选择','L1 净差','改善 bp/日'],changed.map(([x,y])=>'<td>'+x.period+'</td><td>'+y.seat+'</td>'+num(y.net_delta_fresh)+'<td>'+x.seat+'</td>'+num(x.net_delta_fresh)+num(x.net_delta_fresh-y.net_delta_fresh)));
+}
+for(let k of ['query','outcome','short'])$(k).oninput=filter;filter();
+</script></html>

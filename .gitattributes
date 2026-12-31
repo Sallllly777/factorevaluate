@@ -1,0 +1,3 @@
+# Preserve exact bytes of frozen ledgers and Python sources on Windows.
+* -text
+*.png binary

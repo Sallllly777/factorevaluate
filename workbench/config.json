@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "experiment": "5G",
+  "sample": "hs300",
+  "weight": 10,
+  "fee": 5,
+  "mode": "joint",
+  "policy": "gate",
+  "rep": "mean",
+  "period": "26-08",
+  "lineage": "25-02",
+  "arm": "LM",
+  "generation": 2
+}

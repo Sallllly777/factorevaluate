@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>因子失效后，研究智能体能否找到替代策略？</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f3ef;color:#162e38;font:16px/1.65 system-ui,"Microsoft Yahei";margin:0}header{background:#102f38;color:white}main,.wrap{margin:auto;max-width:1120px;padding:24px 4%}h1{font-size:clamp(25px,3.3vw,40px);line-height:1.4;margin:14px 0}h2{font-size:23px;margin:0 0 12px}small,.sub{font-size:14px;color:#536970}header small{color:#99d4bd;letter-spacing:.14em}header p{color:#d7e7e7;margin:8px 0}section{background:white;padding:22px;margin-bottom:18px;border:1px solid #dfe6df;border-radius:14px}p{margin:8px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cols div{padding:14px;background:#f0f5f4;border-radius:9px}select{padding:7px 8px;border-radius:6px;background:white;color:inherit;font:inherit;max-width:100%;border:1px solid #a1b6bc;margin:3px 6px 6px 0}.scroll{overflow:auto}svg{min-width:570px;width:100%;display:block}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:7px 12px;text-align:right;border-bottom:1px solid #e8eceb}td:first-child,th:first-child{text-align:left}th{font-size:14px;color:#45616a}tr.sel{background:#dff1ea}strong,b{color:#006953}em{font-style:normal;color:#bd4c25}code{overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;color:#145869}#score{font-size:21px;margin:12px 0;font-variant-numeric:tabular-nums}a{color:#106359}#paths{margin-top:14px}footer{color:#5b6e74;font-size:14px} @media(max-width:680px){.cols{grid-template-columns:1fr}section{padding:14px}} @media print{header{background:white;color:black}header p,header small{color:#333}section{break-inside:avoid}main{padding:5px}}
+</style>
+<header><div class="wrap"><small>FACTOR EVOLUTION　 /　 5F　 ·　课程实验</small>
+<h1>因子失效后，研究智能体能否找到替代策略？</h1>
+<p>让模型生成新公式，再把是否采用、如何筛选拆开检验。沪深300 上程序搜索收益最高。新股票池上，模型带记忆提案配合固定筛选表现最好。</p></div></header>
+<main>
+<section><h2>01　每期只有三个候选席位</h2>
+<div class="cols"><div><b>原策略运行</b><br>保持 5E 的父本、进化路径和五日分批执行。持续追踪底仓的已结算表现。</div><div><b>原策略暂停</b><br>保留动量，另外两席生成互补因子。比较程序、普通模型、失效诊断、历史记忆和筛选方法切换。</div></div>
+<p class="sub">沪深300 共 36 期。16 期转向替代研究，首期格式失败统一沿用动量。余下 15 期真实模型对照，未通过校验的提案占用席位。</p></section>
+<section><h2>02　同一档仓位能超过动量多少？</h2>
+<select id="sample" aria-label="样本"><option value="hs300">沪深300 · 完整组合</option><option value="new400">新400只 · 仅替代仓</option><option value="exclusion">新400只 · 剔除后来入指股票</option></select>
+<select id="weight" aria-label="仓位"><option value="10">10% 替代仓</option><option value="25">25% 替代仓</option></select>
+<select id="cost" aria-label="单边费用"><option value="5">每边 5 bp</option><option value="10">每边 10 bp</option><option value="0">免交易费</option></select>
+<p id="note" class="sub"></p>
+<select id="method" aria-label="研究方式"></select>
+<select id="axis" aria-label="曲线"><option value="delta">累计增量</option><option value="net">累计净收益</option></select>
+<div id="score"></div><div class="scroll"><svg viewBox="0 0 950 270" id="plot" role="img" aria-label="模拟收益对比"></svg></div>
+<div class="scroll"><table><thead><tr><th>研究方法</th><th>净收益</th><th>比动量多赚</th><th>最大回撤</th><th>费用</th><th>2025</th><th>2026</th></tr></thead><tbody id="list"></tbody></table></div>
+<p class="sub">单位为 bp。按信号年统计。费用切换只改变原订单扣费。每档的动量对照都保留同样的原策略。图中绿色是所选方案，橙色是基准或差额零线。</p></section>
+<section><h2>03　哪一步改变了收益？</h2>
+<p>2026 年 5 月 25 日，智能体有两种选择。固定筛选偏好底仓亏损日仍赚钱的因子。自适应筛选根据此前反馈，改看最近 40 日的收益。</p>
+<div class="cols"><div><b>固定筛选选中风险调整动量</b><br><code>rank(div(mean(r,60),add(std(r,60),abs(mean(r,5)))))</code><p>60 日涨幅均值除以长期波动与近期绝对均值之和。亏损日评分 0.536，高于动量的 0.513。</p></div><div><em>自适应筛选保留原动量</em><p>近 40 日评分 0.198，高于新公式的 0.159。此后沪深300 10% 档少赚 20.89 bp，分批退出使影响延续至下一期。</p></div></div>
+<div id="paths"><label>逐期检查 <select id="period"></select></label><div id="log"></div></div></section>
+<section><h2>04　结论能走多远？</h2>
+<p>固定筛选的记忆组在沪深300 10% 档增加 4.31 bp，拿掉最佳一期后变成 −6.82 bp。它在新股票池比动量多赚 89.74 bp，却只比程序搜索高 7.11 bp。两者的差距仍需更多独立时段验证。</p>
+<p>给每组保留实际可用的相同数量候选后，沪深300 上的程序搜索仍领先。模型多次生成趋势质量变体，不能把表达式数量当作独立经济机制数量。</p>
+<p><a href="summary.csv">主结果</a>　<a href="matched.csv">等有效候选对照</a>　<a href="paired.csv">配对区间</a>　<a href="billing.json">费用凭据摘要</a></p></section>
+<footer>固定单侧本金的模拟多空。未计融券、冲击、资金利息及折末清算。新股票池与原样本时间重叠。无实盘交易。模型调用 47 次，按用量应计 ¥0.02172152，现金扣费待核。</footer></main>
+<script>
+const data=__DATA__,logs=__LOG__,el=id=>document.getElementById(id),f=v=>v.toFixed(2);
+const labels={evolve:'记忆提案＋自适应筛选',evolve_static:'记忆提案＋固定筛选',rule:'程序搜索',plain:'普通模型',diag:'失效诊断',diag_update:'诊断＋自适应筛选',rule_update:'程序＋自适应筛选',guard:'记忆提案＋限幅',anchor:'固定动量'};
+el('method').innerHTML=Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+el('period').innerHTML=logs.map((x,i)=>'<option value="'+i+'">'+x.day+'</option>').join(''); el('period').value='12';
+function render(){
+const s=el('sample').value,c=+el('cost').value,w=el('weight').value,k=el('method').value,a=data[s],d=a.dates;
+el('note').textContent=d[0]+' 至 '+d.at(-1)+'，'+d.length+' 个信号日。'+(s==='hs300'?'完整组合含既有策略。':'只计算替代仓，在原样本上决定结构，迁移时不重新选择。');
+const paths={}; for(const name of Object.keys(labels)){let n=0,peak=0,dd=0,fee=0,years={},x=[0];a[name+w].forEach(([g,t],i)=>{let y=d[i].slice(0,4),v=g-c*t;n+=v;fee+=c*t;years[y]=(years[y]||0)+v;peak=Math.max(peak,n);dd=Math.max(dd,peak-n);x.push(n)});paths[name]={n,dd,fee,years,x}}
+let b=paths.anchor,u=paths[k];el('score').innerHTML='<b>'+f(u.n)+'</b> 对 <em>'+f(b.n)+'</em>　净差额 '+f(u.n-b.n)+' bp';
+el('list').innerHTML=Object.entries(paths).map(([name,p])=>'<tr class="'+(k===name?'sel':'')+'"><td>'+labels[name]+'</td>'+[p.n,p.n-b.n,p.dd,p.fee,p.years[2025],p.years[2026]].map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('');
+let diff=el('axis').value==='delta',A=u.x.map((v,i)=>v-(diff?b.x[i]:0)),B=b.x.map(v=>diff?0:v),lo=Math.min(...A,...B),hi=Math.max(...A,...B),y=v=>228-204*(v-lo)/(hi-lo||1),svg='';
+for(let v of new Set([lo,hi,0]))svg+='<path d="M88 '+y(v)+' H930" stroke="#dde5e5"/><text x="3" y="'+(y(v)+5)+'">'+f(v)+'</text>';
+for(let [line,color] of [[B,'#cf673e'],[A,'#027b63']])svg+='<polyline stroke="'+color+'" stroke-width="2.2" fill="none" points="'+line.map((v,i)=>(88+842*i/d.length)+','+y(v)).join(' ')+'"/>';
+el('plot').innerHTML=svg+'<text x="88" y="262">'+d[0]+'</text><text x="930" y="262" text-anchor="end">'+d.at(-1)+'</text>';
+let r=logs[+el('period').value],m={loss:'底仓亏损日',short:'近 40 日',stable:'分段稳定性'};
+el('log').innerHTML='<p>已结算至 '+r.known+'。自适应筛选依据为'+m[r.selected.evolve.method]+'。以下结果来自冻结的沪深300决策。</p>'+['plain','diag','evolve_static','evolve'].map(id=>'<p>'+labels[id]+'　<code>'+(r.selected[id].formula==='anchor'?'原动量':r.selected[id].formula)+'</code></p>').join('');
+}
+for(let id of ['sample','cost','weight','method','axis','period'])el(id).onchange=render;render();
+</script></html>

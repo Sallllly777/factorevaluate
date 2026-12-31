@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>因子研究方法的晋升与回滚 · 5G</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f3;color:#163740;margin:0;font:16px/1.65 system-ui,"Microsoft YaHei"}header{background:#10393d;color:white;padding:28px 0}main,.wrap{width:min(1070px,93%);margin:auto}h1{font-size:clamp(24px,3.4vw,38px);margin:8px 0}h2{font-size:22px;margin:0 0 10px}p{margin:7px 0}header small{color:#94d8be;letter-spacing:.14em}section{padding:22px;background:#fff;border-radius:13px;margin:18px 0;border:1px solid #d8e1dd}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:8px 12px;text-align:right;border-bottom:1px solid #e3ebe8}th{font-size:14px}td:first-child,th:first-child{text-align:left}tr.hi{background:#e4f3ec}select{padding:8px 10px;border:1px solid #b2c7c2;background:white;color:inherit;border-radius:6px;font:inherit;margin:4px 8px 5px 0;max-width:100%}small,.note{font-size:14px;color:#526b70}b,a{color:#006655}strong{color:#af4a23}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:16px 0}.cards div{background:#f0f5f3;padding:12px 17px;border-radius:8px}.cards b{display:block;font-size:26px}svg{display:block;width:100%;min-width:600px}footer{font-size:14px;color:#506367;padding-bottom:30px}</style>
+<header><div class="wrap"><small>FACTOR EVOLUTION　/　05 G　　研究智能体实验</small><h1>什么情况下值得切换研究方法？</h1>
+<p>先锁定候选预算，再把研究方法和因子提案分开比较。相同输入独立请求三次，每次单独回放，默认展示均值。</p></div></header>
+<main><section><h2>01　协同搜索能否战胜原有基准？</h2>
+<select id="pool" aria-label="实验样本"><option value="hs300">沪深300 · 完整组合</option><option value="old400">已见 400 股 · 替代仓</option><option value="mid400">新增 401–800 · 替代仓</option><option value="tail400">新增 801–1200 · 替代仓</option></select>
+<select id="w" aria-label="仓位"><option value="10">10% 仓位</option><option value="25">25% 仓位</option></select>
+<select id="cost" aria-label="费用"><option value="5">每边 5 bp</option><option value="10">每边 10 bp</option><option value="15">每边 15 bp</option><option value="0">毛收益</option></select>
+<select id="rep" aria-label="生成次数"><option value="-1">三次平均</option><option value="0">第一次</option><option value="1">第二次</option><option value="2">第三次</option></select>
+<p class="note" id="scope"></p><div class="cards" id="cards"></div>
+<div class="scroll"><svg id="chart" viewBox="0 0 940 240"></svg></div>
+<small>协同搜索相对同池基准的逐日累计净差额，单位 bp。绿色为晋升门槛，橙色为快速切换。</small>
+<div class="scroll"><table><thead><tr><th>方案</th><th>净收益</th><th>相对基准</th><th>最大回撤</th><th>交易费用</th><th>2025</th><th>2026</th></tr></thead><tbody id="lines"></tbody></table></div>
+<p class="note">三次平均反映多次生成的期望表现估计。均值曲线的回撤按均值日账重新计算。所有方案各自承担交易费，未把三次提案合并选优。</p></section>
+<section><h2>02　更多公式是否带来更多有效选择？</h2>
+<div class="cards"><div>程序搜索的结构数<b>8</b>单次 30 个新席位</div><div>协同搜索的结构数<b>16</b>三次平均</div><div>强化探索后的结构数<b>17</b>三次平均</div></div>
+<p>忽略窗口参数后比较算子树结构。协同搜索每次只采用了一条模型公式，强化探索没有采用模型公式。程序和强化探索的交易路径相同。</p>
+<p>主组 15 期每期一个模型席位上限，45 次机会里有 12 次没有合法回复。程序在评价前补齐空位。实际选式、算子树和持仓相似度见 <a href="proposals_eval.csv">候选表</a>。</p></section>
+<section><h2>03　保护措施挡住了哪些收益和损失？</h2>
+<p>2025 年 8 月，快速筛选三次都选择波动收缩，本轮保留动量。2026 年 8 月，快速筛选的三个选择中有两个跑赢固定方法。三次共 6 次改变选式，4 次亏、2 次赚，涉及两个真实时点。</p>
+<p>主实验没有任何方法通过晋升门槛，回放与固定筛选完全一致。另做压力测试，从两种已启用的旧方法开始，在真实候选上执行回滚。</p>
+<div class="scroll"><table><thead><tr><th>继承方法 · 沪深300 10%</th><th>一直沿用</th><th>允许回滚</th><th>差额</th></tr></thead><tbody><tr><td>近 40 日收益</td><td>2120.78</td><td>2175.52</td><td><b>+54.73</b></td></tr><tr><td>分段稳定性</td><td>2204.07</td><td>2156.74</td><td><strong>−47.32</strong></td></tr></tbody></table></div></section>
+<footer>固定单侧本金的模拟多空，非年化。无借券、冲击、利息和折末清算。新增股票池与原样本市场时段重合。<br><a href="summary.csv">结果</a>　<a href="paired.csv">配对差额</a>　<a href="controls.csv">切换审计</a>　<a href="billing.json">API 用量</a></footer></main>
+<script>
+const D=__DATA__,E=k=>document.getElementById(k),f=v=>v.toFixed(2),labels={joint:'协同 · 晋升门槛',fast:'协同 · 快速切换',rule:'程序搜索',memory:'5F 记忆提案',llm:'本轮模型搜索',explore:'强化探索',cached:'历史提案与程序组合'};
+function render(){
+const s=E('pool').value,w=E('w').value,c=+E('cost').value,r=+E('rep').value,d=D[s],base=s==='old400'?'memory':'rule',R={};
+for(const k in labels){
+let B=d[k+w],A=B.length===1?B:r<0?B:[B[r]],v=0,dd=0,peak=0,fee=0,x=[0],yrs={};
+d.days.forEach((day,i)=>{let g=0,t=0;for(let a of A){let z=d.paths[a][i];g+=z[0]/A.length;t+=z[1]/A.length}let net=g-t*c;v+=net;fee+=t*c;peak=Math.max(peak,v);dd=Math.max(dd,peak-v);yrs[day.slice(0,4)]=(yrs[day.slice(0,4)]||0)+net;x.push(v)});R[k]={x,v,dd,fee,yrs}}
+let q=R[base],m=R.joint;
+E('scope').textContent=d.days[0]+' 至 '+d.days.at(-1)+'，'+d.days.length+' 个信号日。'+(s==='hs300'?'按固定本金计算组合收益。':'只计算暂停替代仓，不能与完整组合直接比较。');
+E('cards').innerHTML=[['协同搜索',m.v],[labels[base],q.v],['增量 bp',m.v-q.v],['最大回撤 bp',m.dd]].map(([k,v])=>'<div>'+k+'<b>'+f(v)+'</b></div>').join('');
+E('lines').innerHTML=Object.entries(R).map(([k,o])=>'<tr class="'+(k==='joint'?'hi':'')+'"><td>'+labels[k]+'</td>'+[o.v,o.v-q.v,o.dd,o.fee,o.yrs[2025],o.yrs[2026]].map(v=>'<td>'+f(v)+'</td>').join('')+'</tr>').join('');
+let [a,b]=[m,R.fast].map(u=>u.x.map((z,i)=>z-q.x[i])),hi=Math.max(...a,...b),lo=Math.min(...a,...b),y=v=>195-175*(v-lo)/(hi-lo||1),svg='';
+for(let v of new Set([lo,0,hi]))svg+='<text x="2" y="'+(y(v)+5)+'">'+f(v)+'</text><path d="M84 '+y(v)+'H920" stroke="#d5dfda"/>';
+for(let [vals,color] of [[b,'#bc542b'],[a,'#037964']])svg+='<polyline fill="none" stroke-width="2.4" stroke="'+color+'" points="'+vals.map((v,i)=>(84+836*i/d.days.length)+','+y(v)).join(' ')+'"/>';
+E('chart').innerHTML=svg+'<text x="84" y="227">'+d.days[0]+'</text><text text-anchor="end" x="920" y="227">'+d.days.at(-1)+'</text>'
+}
+for(let k of ['pool','w','cost','rep'])E(k).onchange=render;render()
+</script></html>

@@ -1,0 +1,83 @@
+{
+  "phase": "5C.0",
+  "mode": "offline_only",
+  "enabled": false,
+  "call_limit": 0,
+  "token_limit": 0,
+  "micro_cny_limit": 0,
+  "rate_date": "2026-12-29",
+  "roles": {
+    "allocate": [
+      9,
+      2000,
+      256
+    ],
+    "replace": [
+      3,
+      3000,
+      384
+    ],
+    "edit": [
+      3,
+      4000,
+      768
+    ]
+  },
+  "rates_per_million": {
+    "deepseek-flash": {
+      "currency": "CNY",
+      "peak": [
+        "2",
+        "8"
+      ],
+      "offpeak": [
+        "1",
+        "4"
+      ],
+      "version": "DeepSeek-V4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    "qwen3.5-plus-2026-04-20": {
+      "currency": "CNY",
+      "beijing": [
+        "0.8",
+        "4.8"
+      ],
+      "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    "qwen3.7-plus-2026-05-26": {
+      "currency": "CNY",
+      "beijing": [
+        "2",
+        "8"
+      ],
+      "url": "https://help.aliyun.com/zh/model-studio/model-pricing"
+    },
+    "deepseek-v4-pro": {
+      "currency": "CNY",
+      "peak": [
+        "9",
+        "27"
+      ],
+      "offpeak": [
+        "4.5",
+        "13.5"
+      ],
+      "version": "DeepSeek-V4-Pro-0813",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    },
+    "gpt-5.2": {
+      "currency": "USD",
+      "standard_text": ["1.75", "14"],
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.2"
+    },
+    "gemini-3-flash-preview": {
+      "currency": "USD",
+      "standard_text": [
+        "0.5",
+        "3"
+      ],
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    }
+  }
+}

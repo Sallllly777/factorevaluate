@@ -1,0 +1,254 @@
+{
+  "study": "ad49451b2276d2a2cdeb692d73909dafa2f0ae4a9c3f01a4e93c6c4d278c784d",
+  "description": "来源与结构对照。仅对照结构时不推断历史移植路径或数值等价。",
+  "rows": [
+    {
+      "name": "A",
+      "id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "parents": [],
+      "family": "reversal",
+      "source": "BRAIN研究记录",
+      "ref": "reversal_base.json",
+      "note": "三日收盘价差反转，原实验 price_only。",
+      "formula": "cs_rank(neg(delta(close,3)))"
+    },
+    {
+      "name": "B",
+      "id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "parents": [],
+      "family": "candle",
+      "source": "BRAIN研究记录",
+      "ref": "reversal_base.json",
+      "note": "三日收盘位置均值取反，零振幅在本地留缺失。",
+      "formula": "cs_rank(neg(ts_mean(close_location(high,low,close),3)))"
+    },
+    {
+      "name": "R",
+      "id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "parents": [
+        "A",
+        "B"
+      ],
+      "family": "interaction",
+      "source": "本地组合",
+      "ref": "A × B",
+      "note": "沿用 BRAIN 反转和收盘位置组合思路。",
+      "formula": "mul(cs_rank(neg(delta(close,3))),cs_rank(neg(ts_mean(close_location(high,low,close),3))))"
+    },
+    {
+      "name": "V",
+      "id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "parents": [],
+      "family": "volume",
+      "source": "量价通用组件",
+      "ref": "VMA20",
+      "note": "成交量与均量之比，排序上可与负向 VMA20 等价，不等同于换手率。",
+      "formula": "cs_rank(safe_div(volume,ts_mean(volume,20)))"
+    },
+    {
+      "name": "AV",
+      "id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "parents": [
+        "A",
+        "V"
+      ],
+      "family": "reversal_volume",
+      "source": "本地组合",
+      "ref": "A × V",
+      "note": "按两个百分位分量相乘。",
+      "formula": "cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20))"
+    },
+    {
+      "name": "cap02",
+      "id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "parents": [
+        "AV"
+      ],
+      "family": "reversal_volume",
+      "source": "本地执行变换",
+      "ref": "delta_cap(AV, 0.02)",
+      "note": "有状态的逐日限幅。",
+      "formula": "delta_cap(cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20)), 0.02)"
+    },
+    {
+      "name": "MA5",
+      "id": "5f34c684324f88281e8ac91da45ca94abdd969769261fd95995dcb3833028c9d",
+      "parents": [],
+      "family": "reversal",
+      "source": "Alpha158 结构对应",
+      "ref": "MA5",
+      "note": "均价相对当日收盘，附加截面排名。",
+      "formula": "cs_rank(ts_mean(close,5)/close)"
+    },
+    {
+      "name": "KLOW2",
+      "id": "254b242ffd868a14792f15ae80eebc38bfc96af45af3abeceb1bd14b986b4a95",
+      "parents": [],
+      "family": "candle",
+      "source": "Alpha158 结构对应",
+      "ref": "KLOW2",
+      "note": "下影线占振幅，分母为零时本地留缺失。",
+      "formula": "cs_rank((minimum(open,close)-low)/(high-low))"
+    },
+    {
+      "name": "WVMA60",
+      "id": "7d3a88c41e85b7cf76e90fbb7655072e89826b89bf36fb682b93d10de5a31e27",
+      "parents": [],
+      "family": "volume",
+      "source": "Alpha158 经 BRAIN 适配",
+      "ref": "WVMA60",
+      "note": "绝对收益乘量的变异系数取负，附加排名，分母保护不同。",
+      "formula": "cs_rank(-ts_std(abs(returns)*volume,60)/ts_mean(abs(returns)*volume,60))"
+    },
+    {
+      "name": "CORD20",
+      "id": "5102ebf78c6d33bf8c2092e97b12a22f45181f5ce4990c4409b026ff30834d48",
+      "parents": [],
+      "family": "volume",
+      "source": "Alpha158 结构对应",
+      "ref": "CORD20",
+      "note": "收益与对数相对成交量的时序相关，方向取负后排名。",
+      "formula": "cs_rank(-ts_corr(returns,log(1+volume/delay(volume,1)),20))"
+    },
+    {
+      "name": "W030",
+      "id": "8ec263ce8758b0a248a3badc891ce064919d319c8323bf05d4a3cb10139166cc",
+      "parents": [],
+      "family": "volume",
+      "source": "Alpha101 经 BRAIN 适配",
+      "ref": "Alpha#30",
+      "note": "保留三日方向和 5/20 量比，增加输出截面排名。",
+      "formula": "cs_rank((1-cs_rank(ts_sum(sign(delta(close,1)),3)))*ts_sum(volume,5)/ts_sum(volume,20))"
+    },
+    {
+      "name": "GAP",
+      "id": "3680b43387daba9a7495c672ad78074165114933553256e02a5911a683acc768",
+      "parents": [],
+      "family": "timing",
+      "source": "通用价格构造",
+      "ref": "隔夜缺口",
+      "note": "当日开盘相较前收的反向分数。",
+      "formula": "cs_rank(1-open/delay(close,1))"
+    },
+    {
+      "name": "INTRA",
+      "id": "3368fd680b5a42db00b850e601ae12286ece7c44ebd02f338ed369c427e656ea",
+      "parents": [],
+      "family": "timing",
+      "source": "通用价格构造",
+      "ref": "日内收益",
+      "note": "收盘相对当日开盘。",
+      "formula": "cs_rank(close/open)"
+    },
+    {
+      "name": "HIGH60",
+      "id": "cc01cb08e72f39a10d1ceedccf5c45b6bf5cf7f0e3fb1d30dae4bdb5f877e4b8",
+      "parents": [],
+      "family": "trend",
+      "source": "通用价格构造",
+      "ref": "近高点",
+      "note": "相对 60 日最高收盘，区别于最高价窗口。",
+      "formula": "cs_rank(close/ts_max(high,60))"
+    },
+    {
+      "name": "EFF20",
+      "id": "cfb8e5f9b61f5f6aab7e77624e9ac3c9b7d32dd1e0ed2ed9ef3057edb06d56c4",
+      "parents": [],
+      "family": "trend",
+      "source": "通用价格构造",
+      "ref": "趋势效率",
+      "note": "净价格变化除以路径长度。",
+      "formula": "cs_rank(delta(close,20)/ts_sum(abs(delta(close,1)),20))"
+    },
+    {
+      "name": "REVRET3",
+      "id": "0bb8c29b7b76666cae4ab2d6f5a2b69617ca8c6482212fa96f6a4d7df445d428",
+      "parents": [],
+      "family": "reversal",
+      "source": "通用价格构造",
+      "ref": "三日反转",
+      "note": "无单位收益率版，与 A 有别。",
+      "formula": "cs_rank(1-close/delay(close,3))"
+    },
+    {
+      "name": "MOM60_5",
+      "id": "fdc4e5d65f9fd7699b9cec35fc6a8f73495fc6b188afc11a0863c7be72ea3373",
+      "parents": [],
+      "family": "trend",
+      "source": "通用价格构造",
+      "ref": "跳期动量",
+      "note": "跳过最近 5 日，比较 5 日前与 60 日前收盘。",
+      "formula": "cs_rank(delay(close,5)/delay(close,60))"
+    },
+    {
+      "name": "VOL20",
+      "id": "0d9468d61255a6dbac17c7ebf204993d16308c978da3b840895bf206f02745a3",
+      "parents": [],
+      "family": "risk_liquidity",
+      "source": "风险与流动性",
+      "ref": "收益波动",
+      "note": "取负，区别于 Alpha158 中价格标准差除现价。",
+      "formula": "cs_rank(-ts_std(returns,20))"
+    },
+    {
+      "name": "DOWN20",
+      "id": "ffcb78168d504e4c5458cad5bb3b9f1a946729863329cc706aac66e592cb2983",
+      "parents": [],
+      "family": "risk_liquidity",
+      "source": "风险与流动性",
+      "ref": "下行二阶矩",
+      "note": "按负收益平方的滚动均值取负。",
+      "formula": "cs_rank(-ts_mean(minimum(returns,0)*minimum(returns,0),20))"
+    },
+    {
+      "name": "RANGE20",
+      "id": "991479140587d7addfbb5503a1eb285f8e997ab4e052d888236b1feb2daaf3cb",
+      "parents": [],
+      "family": "risk_liquidity",
+      "source": "风险与流动性",
+      "ref": "相对振幅",
+      "note": "日振幅除以收盘价的滚动均值取负。",
+      "formula": "cs_rank(-ts_mean((high-low)/close,20))"
+    },
+    {
+      "name": "LOWBETA",
+      "id": "96ba60e66b24c4e8b4830dd8bc06e99e82e532efbbe7d684a31b13daccc99128",
+      "parents": [],
+      "family": "risk_liquidity",
+      "source": "风险与流动性",
+      "ref": "beta60",
+      "note": "使用本地指数估算的市场暴露，方向取负。",
+      "formula": "cs_rank(-beta60)"
+    },
+    {
+      "name": "ILLIQ20",
+      "id": "cc5863d187bf054fe922e066faba152087135186f9ca679f45cb2b9cac24c5ea",
+      "parents": [],
+      "family": "risk_liquidity",
+      "source": "风险与流动性",
+      "ref": "非流动性代理",
+      "note": "绝对收益除以成交额的 20 日均值，未复现特定论文样本。",
+      "formula": "cs_rank(ts_mean(abs(returns)/amount,20))"
+    },
+    {
+      "name": "AMT5_60",
+      "id": "8eef741ff0b0bc13ff3ab7d2fdccc1c9a490b1bc753bd8a934f4228c3a0ec5c8",
+      "parents": [],
+      "family": "volume",
+      "source": "风险与流动性",
+      "ref": "成交额变化",
+      "note": "短长成交额均值比。",
+      "formula": "cs_rank(ts_mean(amount,5)/ts_mean(amount,60))"
+    },
+    {
+      "name": "VWAP_GAP",
+      "id": "65c5635f32ae6e4265653dfb1fd3f13e6f1324403cefc1b84f38cfe2cdffa1ef",
+      "parents": [],
+      "family": "timing",
+      "source": "风险与流动性",
+      "ref": "均价偏离",
+      "note": "日成交额除以成交量代理，非逐笔成交序列。",
+      "formula": "cs_rank(1-close/daily_vwap_proxy)"
+    }
+  ]
+}

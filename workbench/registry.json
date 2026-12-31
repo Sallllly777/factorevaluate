@@ -1,0 +1,62 @@
+{
+  "version": "6E.1",
+  "experiments": {
+    "6D.2": {"title":"实时结构生成与离线复算","inputs":"2025 rank panel","scope":"36 个父本 × 四组 × 每组 6 候选","unit":"bp","parent":"6D + DeepSeek Flash"},
+    "6D": {
+      "title": "浏览器新研究任务",
+      "inputs": "2025 rank panel",
+      "scope": "沪深300 · 20 个研究篮子或本机逐股 · 241 个信号日",
+      "unit": "独立试验账户 · bp",
+      "parent": "模块四信号 + 5C.4 已结算编辑经验"
+    },
+    "5C.4": {
+      "title": "失效诊断与三代修复",
+      "inputs": "study5c4",
+      "groups": [
+        "R",
+        "RM",
+        "L",
+        "LM"
+      ],
+      "scope": "沪深300 · 479 信号日 · 24 期 · 2024–2025",
+      "unit": "日均修复 bp / 逐期试仓 bp",
+      "parent": "4 → 5C.3"
+    },
+    "5G": {
+      "title": "协同发现与组合验证",
+      "inputs": "governance_v1",
+      "groups": [
+        "rule",
+        "one",
+        "memory",
+        "cached",
+        "llm",
+        "joint",
+        "explore"
+      ],
+      "scope": "沪深300 · 696 日 / 三个 400 股替代仓 · 358 日",
+      "unit": "固定单侧本金累计 bp",
+      "parent": "5E → 5F"
+    }
+  },
+  "components": [
+    "data",
+    "expression",
+    "library",
+    "search",
+    "memory",
+    "llm",
+    "governance"
+  ],
+  "simulation": {
+    "side_bp": 5,
+    "entry": "T+1",
+    "valuation": "T+2",
+    "missing": [
+      "borrow",
+      "impact",
+      "interest",
+      "terminal liquidation"
+    ]
+  }
+}

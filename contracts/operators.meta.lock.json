@@ -1,0 +1,921 @@
+{
+  "abs@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.transforms.absolute": "48d3abd675439dd23546d49f20d66d2395dcfee439ba53aaaeb656937329b236",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "add@1": {
+    "dependencies": {
+      "_operator.add": "_operator.add",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.same": "0bd8189621959c1f4fb6d3e4f551de13836af3f382853e273320fb3f85dbedcc"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "close_location@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.prices.diagnostics": "ff685bdff651604f0aee980fed7f6dbde522617c331c1fa8f3a1e1445fbbed68",
+      "factor_evolution.expression.operators.prices.location": "3c8b9c933b1a37dc73153014fa614229cc483a8c561d15d8e990c8aeb2fea9dd",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "price",
+      "price",
+      "price"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "cs_rank@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.cross_section.rank": "98cc9f15d8f86c4815c8447fb830c7fe439d31ede013d1ceac5a4ae2bb2c72f7",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "exclude",
+    "native": null,
+    "rule": "Average tied rank divided by eligible count",
+    "scope": "cross_section"
+  },
+  "cs_regression_neut@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.exposure.neutral": "57269153cea03cd11f689315e7e674f8ecabec13fb69138f37a4d12ec889162b",
+      "factor_evolution.expression.operators.exposure.residual": "95ffb07d7bf589735f162666f3a2f0ba2a5371c34918c268167298db6541da96",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel",
+      "group",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel"
+    ],
+    "missing": "complete_case_min_group_3",
+    "native": null,
+    "rule": "Industry fixed effects plus four continuous controls, groups of at least three",
+    "scope": "cross_section"
+  },
+  "cs_resid@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.exposure.residual": "95ffb07d7bf589735f162666f3a2f0ba2a5371c34918c268167298db6541da96",
+      "factor_evolution.expression.operators.exposure.size_residual": "82f71364016512248c580eab3d1536c0b130d697a811a2e273d1dac9ae26538a",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel",
+      "ratio_panel"
+    ],
+    "missing": "complete_case_full_rank",
+    "native": null,
+    "rule": "OLS residual, intercept and one control",
+    "scope": "cross_section"
+  },
+  "cs_scale@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended.scale": "aef3b3e2e89b39069d096c83673a61c8dfc1370e6f5fd3ea4833ae0a474648e7",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "exclude",
+    "native": null,
+    "rule": "Normalize by eligible cross-sectional L1 norm. Missing for zero norm",
+    "scope": "cross_section"
+  },
+  "cs_style_neut@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.exposure.residual": "95ffb07d7bf589735f162666f3a2f0ba2a5371c34918c268167298db6541da96",
+      "factor_evolution.expression.operators.exposure.styles": "de1a2d440f10ccf8a1525bb968371348028722e3e2844f7eecca19c02d3664dd",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel"
+    ],
+    "missing": "complete_case_full_rank",
+    "native": null,
+    "rule": "OLS with intercept and four continuous exposures",
+    "scope": "cross_section"
+  },
+  "cs_winsorize@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.statistics.moments": "a268b462a7534c66b351d6e25ec5221e2169065eebe65fc987cd8e26a811a485",
+      "factor_evolution.expression.operators.statistics.winsorize": "fe1b5dbf37471a39955c68b3bfffe771573a2ced65fdfeda610d6a2195e3faeb",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel",
+      "positive"
+    ],
+    "missing": "exclude",
+    "native": null,
+    "rule": "Clip at mean plus/minus k population standard deviations",
+    "scope": "cross_section"
+  },
+  "cs_zscore@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.statistics.moments": "a268b462a7534c66b351d6e25ec5221e2169065eebe65fc987cd8e26a811a485",
+      "factor_evolution.expression.operators.statistics.zscore": "c3368e5003d16356e9bfd10e0f4b72a9331dc4b4bff794c3f1f917189e7dcdac",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "exclude",
+    "native": null,
+    "rule": "Population standard deviation. Missing for zero dispersion",
+    "scope": "cross_section"
+  },
+  "delay@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.delay": "f90e9c0ae34a5d16dc2959dd0c216b0ea1c1fc3f22d911a1122e8974d366cc94",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "propagate",
+    "native": "Ref",
+    "rule": "",
+    "scope": "temporal"
+  },
+  "delta@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.delta": "fb7504ca4acf638fd0965d3ecbbf8d28aab73f598b52e6a26ac3621083ea4603",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "propagate",
+    "native": "Delta",
+    "rule": "",
+    "scope": "temporal"
+  },
+  "delta_cap@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.stateful._align": "37b7e376160461f83a7fd53dcc65e26417237a45af0cc02d437e03a8c0f290a6",
+      "factor_evolution.expression.operators.stateful._finish": "b43384d2403640eb8cb82bd79e1ab6c11fb548c32e385df7963488718991419e",
+      "factor_evolution.expression.operators.stateful._inputs": "f8f986b9f40bfbb2d2bff8725eca7b94d6a1ef59517f00d3aee7944ba7c69d2f",
+      "factor_evolution.expression.operators.stateful._restore": "0f0765c10a0b2951a971dbb0e3335001b91f92d41a75d648722d549c6131d1a8",
+      "factor_evolution.expression.operators.stateful.delta_cap": "0d6d3d5395181a63bb53ce2ae93951490fc001320300ed294d497dccb421768a",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "ratio_panel",
+      "positive"
+    ],
+    "missing": "pause_no_output",
+    "native": null,
+    "rule": "Seed on first score. Limit absolute step. Reset outside membership. Published score only.",
+    "scope": "stateful"
+  },
+  "group_neutralize@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.exposure.demean": "4ef6da75ed1c17b2e46cab5965de36a19ae687f25b799487e0f2e32746d722bb",
+      "factor_evolution.expression.operators.exposure.grouped": "f4eb37db2e707fe9ca67fa9f5ae32a4c86adcd5099629545a4fea2be6ed74525",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel",
+      "group"
+    ],
+    "missing": "complete_case_min_group_3",
+    "native": null,
+    "rule": "Subtract eligible industry mean",
+    "scope": "cross_section"
+  },
+  "group_rank@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.exposure.grouped": "f4eb37db2e707fe9ca67fa9f5ae32a4c86adcd5099629545a4fea2be6ed74525",
+      "factor_evolution.expression.operators.exposure.rank": "fe26754e8b9e17b86d7685c34e285b9453a0e08be48b52e4d81d147ef019f7fe",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "group"
+    ],
+    "missing": "complete_case_min_group_3",
+    "native": null,
+    "rule": "Average tied percentile within industry",
+    "scope": "cross_section"
+  },
+  "group_zscore@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.exposure.grouped": "f4eb37db2e707fe9ca67fa9f5ae32a4c86adcd5099629545a4fea2be6ed74525",
+      "factor_evolution.expression.operators.exposure.zscore": "6acbe651da409255e7fdc88a4a3696c6142a8d91f2354af3a40a00c94c681a56",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "group"
+    ],
+    "missing": "complete_case_min_group_3",
+    "native": null,
+    "rule": "Population standard deviation within industry",
+    "scope": "cross_section"
+  },
+  "gt@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.arithmetic.greater": "84ec49cc46345a54099ba4fb01365f434187e2c8dd3b76dc3b604ae24460b294",
+      "factor_evolution.expression.operators.arithmetic.predicate": "72ecd1179e885b0883ef0ecc1e2d1567b4b660b2201e361d5c2d8328f5051896",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.same": "0bd8189621959c1f4fb6d3e4f551de13836af3f382853e273320fb3f85dbedcc"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "is_nan@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.transforms.flag": "44ad0e1b1e162bf7f6f5572ffd9fc10329f2be16914a7c6496e4df9263f5b8a2",
+      "factor_evolution.expression.operators.transforms.missing": "bae4984d0e7798fb6aa78facc8a532f2ad9903557480a94113f982ddc6816c58",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "observe_active_only",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "log@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.transforms.log": "c0d2c02dd4d67d933381afa695c9326d7c5dd79cc9dd4cc86b7dd8fb8e9b89d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "ratio_panel"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "Natural log. Nonpositive values become missing",
+    "scope": "point"
+  },
+  "maximum@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.transforms.larger": "a2259a25c3bd14e177823ce90b14994c7693fba654bf0d1b06c2dc960f97b7f1",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.same": "0bd8189621959c1f4fb6d3e4f551de13836af3f382853e273320fb3f85dbedcc"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "minimum@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.transforms.smaller": "f890a9bca231e3b570898c85232745b2fae8bb82d4a1962b70f14addc7b0fced",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.same": "0bd8189621959c1f4fb6d3e4f551de13836af3f382853e273320fb3f85dbedcc"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "mul@1": {
+    "dependencies": {
+      "_operator.mul": "_operator.mul",
+      "factor_evolution.expression.operators.arithmetic.multiply_units": "a73cd2047502445a3ab8d380269c1f16df0a4b6f1c1de7ecbfd50500276c7d1d",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "neg@1": {
+    "dependencies": {
+      "_operator.neg": "_operator.neg",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "or3@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended.or3": "26cbdbe39346de7ac35a4d6b0487e397408c636af959b9f652564681cdb4eaf4",
+      "factor_evolution.expression.operators.transforms.flag": "44ad0e1b1e162bf7f6f5572ffd9fc10329f2be16914a7c6496e4df9263f5b8a2",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "predicate",
+      "predicate"
+    ],
+    "missing": "three_valued",
+    "native": null,
+    "rule": "True dominates unknown. False requires two false inputs",
+    "scope": "point"
+  },
+  "pit_value@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.money": "dbdcb49928252cc0d430363a4176ece272d8286f7c8828f38747ae7005822f71",
+      "factor_evolution.expression.operators.disclosures.pit_value": "aa0db8a8b2ead94f9f3b5c4aa982aa1c84db1b7bed3e2fb3f2c57c0ef61eb7dc",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "pit_money",
+      "window"
+    ],
+    "missing": "no_future_or_stale",
+    "native": null,
+    "rule": "CNY observation up to explicit publication age in calendar days",
+    "scope": "point"
+  },
+  "power@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended.power": "93dd855a7bb7c41b3466ad0718806d464c84ba91279c1056c21fc8641c43555c",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "ratio_panel",
+      "ratio_number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "Real powers only. Missing for zero base with nonpositive exponent",
+    "scope": "point"
+  },
+  "safe_div@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.arithmetic.divide_units": "b2b27164c7f530522ba5f7bf99d92e75089f50f0e13704bcc3f851651c89f253",
+      "factor_evolution.expression.operators.arithmetic.safe_div": "15d6ce4ab4ab6891b09da7c48132f6dc13a032d84f9bdd13121f4810ea2cd6e9",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "sign@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.transforms.sign": "d953c32f715bf58470a9022cf65362313c88fded26ec9160a4a21feb48dababa",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "signed_power@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended.signed_power": "8efc07b0c7e26a2c90c5e44448e92605a5a76c0d594b02e3fd338dcecdc4e49c",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "ratio_panel",
+      "positive"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "Sign of x times abs(x) raised to positive p",
+    "scope": "point"
+  },
+  "sub@1": {
+    "dependencies": {
+      "_operator.sub": "_operator.sub",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.same": "0bd8189621959c1f4fb6d3e4f551de13836af3f382853e273320fb3f85dbedcc"
+    },
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  },
+  "trade_when@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.stateful._align": "37b7e376160461f83a7fd53dcc65e26417237a45af0cc02d437e03a8c0f290a6",
+      "factor_evolution.expression.operators.stateful._finish": "b43384d2403640eb8cb82bd79e1ab6c11fb548c32e385df7963488718991419e",
+      "factor_evolution.expression.operators.stateful._inputs": "f8f986b9f40bfbb2d2bff8725eca7b94d6a1ef59517f00d3aee7944ba7c69d2f",
+      "factor_evolution.expression.operators.stateful._predicate": "50782649c69da136214ffa78286c297981ccb09969bcd02dabb4893b7127348b",
+      "factor_evolution.expression.operators.stateful._restore": "0f0765c10a0b2951a971dbb0e3335001b91f92d41a75d648722d549c6131d1a8",
+      "factor_evolution.expression.operators.stateful.trade_when": "1c43ad9eacaaf07110d6d006f3a77349632988bfdd29cba64f519bfe91b1f63f",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "predicate",
+      "ratio_panel",
+      "predicate"
+    ],
+    "missing": "hold_on_unknown_update_hide_on_unknown_exit",
+    "native": null,
+    "rule": "Exit before update. Pause on inactive. Reset outside membership. Published score only.",
+    "scope": "stateful"
+  },
+  "ts_arg_max@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended._age": "d724c9437ea71c6dca722a3080ed06e48cf0db29cfcc1faa171d4330bd64d30a",
+      "factor_evolution.expression.operators.extended._windows": "f56854c0919f79909685e641c5c7a46e351230176bce5f79602c8b9a559f785b",
+      "factor_evolution.expression.operators.extended.age_max": "56acc2601861c673d368f77c6c703ef035fb5a9c5c21a06f8282da25b7f124ff",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Sessions since most recent maximum. Today is zero",
+    "scope": "temporal"
+  },
+  "ts_arg_min@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended._age": "d724c9437ea71c6dca722a3080ed06e48cf0db29cfcc1faa171d4330bd64d30a",
+      "factor_evolution.expression.operators.extended._windows": "f56854c0919f79909685e641c5c7a46e351230176bce5f79602c8b9a559f785b",
+      "factor_evolution.expression.operators.extended.age_min": "3ecbec1e0a18e862135b194cdeaab862a3366cd9b1e104e487c378db7d3ec62b",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Sessions since most recent minimum. Today is zero",
+    "scope": "temporal"
+  },
+  "ts_corr@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.pairwise.centered_pairs": "9b98a8d4c11f457b4b2f624b80e23dc7ce3b3d57734d971c29b6c93e4cb7b316",
+      "factor_evolution.expression.operators.pairwise.corr": "26b01d0aa5355f79df1ac86cdfc0f60504b3a5a7806d724134e91d9e596bc3ea",
+      "factor_evolution.expression.operators.pairwise.lookback": "9cf8f8edd702fee07fdf54625be216f07d24dd247d2658f5aad9eefab9949912",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "panel",
+      "pair_window"
+    ],
+    "missing": "strict_paired_window",
+    "native": null,
+    "rule": "Pearson. Missing for constant input",
+    "scope": "pairwise"
+  },
+  "ts_covariance@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.arithmetic.multiply_units": "a73cd2047502445a3ab8d380269c1f16df0a4b6f1c1de7ecbfd50500276c7d1d",
+      "factor_evolution.expression.operators.pairwise.centered_pairs": "9b98a8d4c11f457b4b2f624b80e23dc7ce3b3d57734d971c29b6c93e4cb7b316",
+      "factor_evolution.expression.operators.pairwise.cov": "03c3f0631c9ba78cc569d933d2df080e5b1ec56da8e826dacc7b27209df0ea7e",
+      "factor_evolution.expression.operators.pairwise.covariance_units": "921a7af56f3fc346d7aa984f3a245752d1d0b31f3ae119d0e069ae84899ce1ea",
+      "factor_evolution.expression.operators.pairwise.lookback": "9cf8f8edd702fee07fdf54625be216f07d24dd247d2658f5aad9eefab9949912"
+    },
+    "inputs": [
+      "panel",
+      "panel",
+      "pair_window"
+    ],
+    "missing": "strict_paired_window",
+    "native": null,
+    "rule": "Sample covariance ddof=1",
+    "scope": "pairwise"
+  },
+  "ts_decay_exp@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.operators.weighted.exponential": "a67da86e71509ee832421d1b6eae077ceaba81b29ea48fbfe23c8b4e30ea8110",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window",
+      "unit_interval"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Finite normalized factor**lag, 0 < factor <= 1",
+    "scope": "temporal"
+  },
+  "ts_decay_linear@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.statistics.decay": "bc6060862d9a0d1a68ec9fe1258749373bce3706266dd1bfedee98a8c58d8841",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Oldest weight 1 through newest d, normalized by d(d+1)/2",
+    "scope": "temporal"
+  },
+  "ts_ema@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.stateful._align": "37b7e376160461f83a7fd53dcc65e26417237a45af0cc02d437e03a8c0f290a6",
+      "factor_evolution.expression.operators.stateful._finish": "b43384d2403640eb8cb82bd79e1ab6c11fb548c32e385df7963488718991419e",
+      "factor_evolution.expression.operators.stateful._inputs": "f8f986b9f40bfbb2d2bff8725eca7b94d6a1ef59517f00d3aee7944ba7c69d2f",
+      "factor_evolution.expression.operators.stateful._restore": "0f0765c10a0b2951a971dbb0e3335001b91f92d41a75d648722d549c6131d1a8",
+      "factor_evolution.expression.operators.stateful.ts_ema": "3da40b6ae6d8939f308882dcc1ab6bddd5e19f1eba293a7f92d3f384eea484e0",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "ratio_panel",
+      "window"
+    ],
+    "missing": "reset_on_gap",
+    "native": null,
+    "rule": "Seed on first score. Alpha=2/(d+1). Emit after d consecutive scores. Published score only.",
+    "scope": "stateful"
+  },
+  "ts_max@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.statistics.high": "bd060035a7900627cf8d9eceb62915d51af2297633480f200697618363c4f1ec",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "",
+    "scope": "temporal"
+  },
+  "ts_mean@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.operators.temporal.mean": "80b94369295c2129b6864332d9cef14d374e584b189979f4593dce4e3a299602",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "propagate",
+    "native": "Mean",
+    "rule": "",
+    "scope": "temporal"
+  },
+  "ts_min@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.statistics.low": "dbfe832dc489db6088d6952c878a1b0f8ade45fee700d1d4dbef9631caca5cb4",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "",
+    "scope": "temporal"
+  },
+  "ts_ols_resid@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended._center": "e83b5371be0846309c80703928427f7cc3dd9fc90f4384aaa7de2482f5d9bc37",
+      "factor_evolution.expression.operators.extended._ols": "ac96388fe89e57591226882fefb3a041b1324c1c6737df61cd3a39cbc3e05285",
+      "factor_evolution.expression.operators.extended._windows": "f56854c0919f79909685e641c5c7a46e351230176bce5f79602c8b9a559f785b",
+      "factor_evolution.expression.operators.extended.resid": "c156a0d6e5c8e85c702bd70f1bd0f72e611906803a8694a5ee640916b8d19a21",
+      "factor_evolution.expression.operators.pairwise.lookback": "9cf8f8edd702fee07fdf54625be216f07d24dd247d2658f5aad9eefab9949912",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "panel",
+      "ols_window"
+    ],
+    "missing": "strict_paired_window",
+    "native": null,
+    "rule": "Last residual of y on x with intercept. Missing for constant x",
+    "scope": "pairwise"
+  },
+  "ts_ols_slope@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.arithmetic.divide_units": "b2b27164c7f530522ba5f7bf99d92e75089f50f0e13704bcc3f851651c89f253",
+      "factor_evolution.expression.operators.extended._center": "e83b5371be0846309c80703928427f7cc3dd9fc90f4384aaa7de2482f5d9bc37",
+      "factor_evolution.expression.operators.extended._ols": "ac96388fe89e57591226882fefb3a041b1324c1c6737df61cd3a39cbc3e05285",
+      "factor_evolution.expression.operators.extended._windows": "f56854c0919f79909685e641c5c7a46e351230176bce5f79602c8b9a559f785b",
+      "factor_evolution.expression.operators.extended.slope": "e31e5f410e44e9ca80d773059c1b01c7fa4d2fc37cf5d4c5c6095bced8b0a888",
+      "factor_evolution.expression.operators.extended.slope_units": "0474510d52ec44d99ac00c1a381ab6f67db884dc905c378bbefe9aab8ca4dae2",
+      "factor_evolution.expression.operators.pairwise.lookback": "9cf8f8edd702fee07fdf54625be216f07d24dd247d2658f5aad9eefab9949912"
+    },
+    "inputs": [
+      "panel",
+      "panel",
+      "ols_window"
+    ],
+    "missing": "strict_paired_window",
+    "native": null,
+    "rule": "Slope of y on x with intercept. Missing for constant x",
+    "scope": "pairwise"
+  },
+  "ts_product@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended._windows": "f56854c0919f79909685e641c5c7a46e351230176bce5f79602c8b9a559f785b",
+      "factor_evolution.expression.operators.extended.product": "88ddccc6d0f1ba2e90cef1a4af0b858db028d9f058ee86d4a2d5df8a026cbb48",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "ratio_panel",
+      "window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Product of d ratios. Nonfinite output becomes missing",
+    "scope": "temporal"
+  },
+  "ts_quantile@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.extended.quantile": "40feb39bf9b8f2de6d9fbf6306500bd2476a57e4ca033f72f1d44dc7d2000512",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window",
+      "probability"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Sample quantile with linear interpolation at q in [0,1]",
+    "scope": "temporal"
+  },
+  "ts_rank@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.operators.temporal.rank": "9529b5f843cb7d60fd3c3fd3c723f1a61f5b19b20f73cd850141af3ddcf6f71a",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "propagate",
+    "native": "Rank",
+    "rule": "",
+    "scope": "temporal"
+  },
+  "ts_std@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.operators.temporal.std": "691a4ee774bfa8125114a69bc5ea2f5d51aa697af393a0e4a317f9959e17942c",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "propagate",
+    "native": "Std",
+    "rule": "",
+    "scope": "temporal"
+  },
+  "ts_step@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.weighted.step": "83139062abad5da22a294b9a66665956fc40a85e08bde7afe5fe3e1112fb101d",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "Global 1-based trading session ordinal, masked by the input",
+    "scope": "calendar"
+  },
+  "ts_sum@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.operators.temporal.rolling_sum": "5c635cc02f43cda82b24aead17faad831a91312c24e624380e9c49b81a88c357",
+      "factor_evolution.expression.registry.first": "e97eba77c1561842c2d042bc0a5f6bbb3427f486edc3b218c7187bed2da532d6"
+    },
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "missing": "propagate",
+    "native": "Sum",
+    "rule": "",
+    "scope": "temporal"
+  },
+  "ts_zscore@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.statistics.high": "bd060035a7900627cf8d9eceb62915d51af2297633480f200697618363c4f1ec",
+      "factor_evolution.expression.operators.statistics.low": "dbfe832dc489db6088d6952c878a1b0f8ade45fee700d1d4dbef9631caca5cb4",
+      "factor_evolution.expression.operators.statistics.rolling_z": "27c5045a5b62f81be9be2d6e4d8e5cea83a2949b7987942d24e13a9f4611009a",
+      "factor_evolution.expression.operators.temporal.lag": "ba0672c06183b353a5807c2ca9dfda02ec2590942e98301001a39dab31064674",
+      "factor_evolution.expression.operators.temporal.lookback": "1f4d3c8c51ca33c91f3ba91ee88d50277ae54bba66ebb35c0da2fdc3d7b62141",
+      "factor_evolution.expression.operators.temporal.mean": "80b94369295c2129b6864332d9cef14d374e584b189979f4593dce4e3a299602",
+      "factor_evolution.expression.operators.temporal.std": "691a4ee774bfa8125114a69bc5ea2f5d51aa697af393a0e4a317f9959e17942c",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "panel",
+      "pair_window"
+    ],
+    "missing": "strict_window",
+    "native": null,
+    "rule": "Sample standard deviation. Missing for zero dispersion",
+    "scope": "temporal"
+  },
+  "vec_avg@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.aggregate": "b5fdafdcf00380eebddc74e1c6d9675c705cccd0934aaea7db06edc9111e1e0b",
+      "factor_evolution.expression.operators.disclosures.average": "2888c509f19b65b3faf9d7b27b42ea5533b9fa5119a401a79c1de21f1c3c4768",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "vector"
+    ],
+    "missing": "finite_elements_no_coverage_missing",
+    "native": null,
+    "rule": "Mean of observed ratios",
+    "scope": "point"
+  },
+  "vec_count@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.aggregate": "b5fdafdcf00380eebddc74e1c6d9675c705cccd0934aaea7db06edc9111e1e0b",
+      "factor_evolution.expression.operators.disclosures.count": "55a7b2eb05d435fa11c83e0e372465c4007c591b5697078db5829ad137f2adc8",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "vector"
+    ],
+    "missing": "finite_elements_no_coverage_missing",
+    "native": null,
+    "rule": "Valid element count. Known empty vector counts as zero",
+    "scope": "point"
+  },
+  "vec_max@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.aggregate": "b5fdafdcf00380eebddc74e1c6d9675c705cccd0934aaea7db06edc9111e1e0b",
+      "factor_evolution.expression.operators.disclosures.high": "dd3e9fda87f68d409993e85b50c964d7b97da77eb8e18e5f70629affcf2d7518",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "vector"
+    ],
+    "missing": "finite_elements_no_coverage_missing",
+    "native": null,
+    "rule": "Maximum observed ratio",
+    "scope": "point"
+  },
+  "vec_min@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.aggregate": "b5fdafdcf00380eebddc74e1c6d9675c705cccd0934aaea7db06edc9111e1e0b",
+      "factor_evolution.expression.operators.disclosures.low": "529bfd0c18fbdb47f0aedb849816a9db9f483e89f3813237fb7ba6804cd05097",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "vector"
+    ],
+    "missing": "finite_elements_no_coverage_missing",
+    "native": null,
+    "rule": "Minimum observed ratio",
+    "scope": "point"
+  },
+  "vec_std_dev@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.aggregate": "b5fdafdcf00380eebddc74e1c6d9675c705cccd0934aaea7db06edc9111e1e0b",
+      "factor_evolution.expression.operators.disclosures.std": "d2292560492455ef62a13c46cabe86c5fcb7da682c5d9f412dd50b3811c8d1c7",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "vector"
+    ],
+    "missing": "finite_elements_no_coverage_missing",
+    "native": null,
+    "rule": "Population standard deviation of observed ratios",
+    "scope": "point"
+  },
+  "vec_sum@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.disclosures.aggregate": "b5fdafdcf00380eebddc74e1c6d9675c705cccd0934aaea7db06edc9111e1e0b",
+      "factor_evolution.expression.operators.disclosures.total": "49e0e6d295b429b0473d97ec8459fd1ac318f00a302fd98a3d607dc9e2f43b0a",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.ratio": "11535f90b0c1cc4adf4989be2f99bd6858d7809647d2da943d2122dfd97076f2"
+    },
+    "inputs": [
+      "vector"
+    ],
+    "missing": "finite_elements_no_coverage_missing",
+    "native": null,
+    "rule": "Sum of observed ratios",
+    "scope": "point"
+  },
+  "where@1": {
+    "dependencies": {
+      "factor_evolution.expression.operators.arithmetic.choice_units": "b707ff1aecaee7a4759c4c1bb90355f2742b3ce61f8257011bb85ef92912ddae",
+      "factor_evolution.expression.operators.arithmetic.choose": "557751efd9f17a7102bfa06fed2ed4a8274e418b1b9b29ce52023a93ec330d3d",
+      "factor_evolution.expression.registry.no_history": "360a164e124fc3942f789b6ffa8e51c997e488d1c1bd8ebf659ee444e9e02d34",
+      "factor_evolution.expression.registry.same": "0bd8189621959c1f4fb6d3e4f551de13836af3f382853e273320fb3f85dbedcc"
+    },
+    "inputs": [
+      "predicate",
+      "number",
+      "number"
+    ],
+    "missing": "propagate",
+    "native": null,
+    "rule": "",
+    "scope": "point"
+  }
+}

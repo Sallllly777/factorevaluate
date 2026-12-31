@@ -1,0 +1,25 @@
+name: Verify offline course demo
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -B lab.py verify
+      - run: python -B -m unittest workbench.test_lab workbench.test62
+      - run: node workbench/test62.js
+      - run: node workbench/test_home.js
+      - run: node workbench/smoke.js
+      - run: node workbench/test_cd.js --all
+      - run: python -B lab.py run
+      - run: python -B lab.py package

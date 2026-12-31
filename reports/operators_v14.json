@@ -1,0 +1,744 @@
+[
+  {
+    "name": "abs",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "add",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "same",
+    "history": "no_history"
+  },
+  {
+    "name": "close_location",
+    "version": 1,
+    "inputs": [
+      "price",
+      "price",
+      "price"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_rank",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "cross_section",
+    "missing": "exclude",
+    "rule": "Average tied rank divided by eligible count",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_regression_neut",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "group",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel"
+    ],
+    "scope": "cross_section",
+    "missing": "complete_case_min_group_3",
+    "rule": "Industry fixed effects plus four continuous controls, groups of at least three",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_resid",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "ratio_panel"
+    ],
+    "scope": "cross_section",
+    "missing": "complete_case_full_rank",
+    "rule": "OLS residual, intercept and one control",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_scale",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "cross_section",
+    "missing": "exclude",
+    "rule": "Normalize by eligible cross-sectional L1 norm. Missing for zero norm",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_style_neut",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel",
+      "ratio_panel"
+    ],
+    "scope": "cross_section",
+    "missing": "complete_case_full_rank",
+    "rule": "OLS with intercept and four continuous exposures",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_winsorize",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "positive"
+    ],
+    "scope": "cross_section",
+    "missing": "exclude",
+    "rule": "Clip at mean plus/minus k population standard deviations",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "cs_zscore",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "cross_section",
+    "missing": "exclude",
+    "rule": "Population standard deviation. Missing for zero dispersion",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "delay",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "lag"
+  },
+  {
+    "name": "delta",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "lag"
+  },
+  {
+    "name": "delta_cap",
+    "version": 1,
+    "inputs": [
+      "ratio_panel",
+      "positive"
+    ],
+    "scope": "stateful",
+    "missing": "pause_no_output",
+    "rule": "Seed on first score. Limit absolute step. Reset outside membership. Published score only.",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "group_neutralize",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "group"
+    ],
+    "scope": "cross_section",
+    "missing": "complete_case_min_group_3",
+    "rule": "Subtract eligible industry mean",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "group_rank",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "group"
+    ],
+    "scope": "cross_section",
+    "missing": "complete_case_min_group_3",
+    "rule": "Average tied percentile within industry",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "group_zscore",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "group"
+    ],
+    "scope": "cross_section",
+    "missing": "complete_case_min_group_3",
+    "rule": "Population standard deviation within industry",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "gt",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "predicate",
+    "history": "no_history"
+  },
+  {
+    "name": "is_nan",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "point",
+    "missing": "observe_active_only",
+    "rule": "",
+    "units": "flag",
+    "history": "no_history"
+  },
+  {
+    "name": "log",
+    "version": 1,
+    "inputs": [
+      "ratio_panel"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "Natural log. Nonpositive values become missing",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "maximum",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "same",
+    "history": "no_history"
+  },
+  {
+    "name": "minimum",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "same",
+    "history": "no_history"
+  },
+  {
+    "name": "mul",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "multiply_units",
+    "history": "no_history"
+  },
+  {
+    "name": "neg",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "no_history"
+  },
+  {
+    "name": "or3",
+    "version": 1,
+    "inputs": [
+      "predicate",
+      "predicate"
+    ],
+    "scope": "point",
+    "missing": "three_valued",
+    "rule": "True dominates unknown. False requires two false inputs",
+    "units": "flag",
+    "history": "no_history"
+  },
+  {
+    "name": "pit_value",
+    "version": 1,
+    "inputs": [
+      "pit_money",
+      "window"
+    ],
+    "scope": "point",
+    "missing": "no_future_or_stale",
+    "rule": "CNY observation up to explicit publication age in calendar days",
+    "units": "money",
+    "history": "no_history"
+  },
+  {
+    "name": "power",
+    "version": 1,
+    "inputs": [
+      "ratio_panel",
+      "ratio_number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "Real powers only. Missing for zero base with nonpositive exponent",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "safe_div",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "divide_units",
+    "history": "no_history"
+  },
+  {
+    "name": "sign",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "signed_power",
+    "version": 1,
+    "inputs": [
+      "ratio_panel",
+      "positive"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "Sign of x times abs(x) raised to positive p",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "sub",
+    "version": 1,
+    "inputs": [
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "same",
+    "history": "no_history"
+  },
+  {
+    "name": "trade_when",
+    "version": 1,
+    "inputs": [
+      "predicate",
+      "ratio_panel",
+      "predicate"
+    ],
+    "scope": "stateful",
+    "missing": "hold_on_unknown_update_hide_on_unknown_exit",
+    "rule": "Exit before update. Pause on inactive. Reset outside membership. Published score only.",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "ts_arg_max",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Sessions since most recent maximum. Today is zero",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_arg_min",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Sessions since most recent minimum. Today is zero",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_corr",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "panel",
+      "pair_window"
+    ],
+    "scope": "pairwise",
+    "missing": "strict_paired_window",
+    "rule": "Pearson. Missing for constant input",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_covariance",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "panel",
+      "pair_window"
+    ],
+    "scope": "pairwise",
+    "missing": "strict_paired_window",
+    "rule": "Sample covariance ddof=1",
+    "units": "covariance_units",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_decay_exp",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window",
+      "unit_interval"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Finite normalized factor**lag, 0 < factor <= 1",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_decay_linear",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Oldest weight 1 through newest d, normalized by d(d+1)/2",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_ema",
+    "version": 1,
+    "inputs": [
+      "ratio_panel",
+      "window"
+    ],
+    "scope": "stateful",
+    "missing": "reset_on_gap",
+    "rule": "Seed on first score. Alpha=2/(d+1). Emit after d consecutive scores. Published score only.",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_max",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_mean",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_min",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_ols_resid",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "panel",
+      "ols_window"
+    ],
+    "scope": "pairwise",
+    "missing": "strict_paired_window",
+    "rule": "Last residual of y on x with intercept. Missing for constant x",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_ols_slope",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "panel",
+      "ols_window"
+    ],
+    "scope": "pairwise",
+    "missing": "strict_paired_window",
+    "rule": "Slope of y on x with intercept. Missing for constant x",
+    "units": "slope_units",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_product",
+    "version": 1,
+    "inputs": [
+      "ratio_panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Product of d ratios. Nonfinite output becomes missing",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_quantile",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window",
+      "probability"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Sample quantile with linear interpolation at q in [0,1]",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_rank",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "propagate",
+    "rule": "",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_std",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_step",
+    "version": 1,
+    "inputs": [
+      "panel"
+    ],
+    "scope": "calendar",
+    "missing": "propagate",
+    "rule": "Global 1-based trading session ordinal, masked by the input",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "ts_sum",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "window"
+    ],
+    "scope": "temporal",
+    "missing": "propagate",
+    "rule": "",
+    "units": "first",
+    "history": "lookback"
+  },
+  {
+    "name": "ts_zscore",
+    "version": 1,
+    "inputs": [
+      "panel",
+      "pair_window"
+    ],
+    "scope": "temporal",
+    "missing": "strict_window",
+    "rule": "Sample standard deviation. Missing for zero dispersion",
+    "units": "ratio",
+    "history": "lookback"
+  },
+  {
+    "name": "vec_avg",
+    "version": 1,
+    "inputs": [
+      "vector"
+    ],
+    "scope": "point",
+    "missing": "finite_elements_no_coverage_missing",
+    "rule": "Mean of observed ratios",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "vec_count",
+    "version": 1,
+    "inputs": [
+      "vector"
+    ],
+    "scope": "point",
+    "missing": "finite_elements_no_coverage_missing",
+    "rule": "Valid element count. Known empty vector counts as zero",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "vec_max",
+    "version": 1,
+    "inputs": [
+      "vector"
+    ],
+    "scope": "point",
+    "missing": "finite_elements_no_coverage_missing",
+    "rule": "Maximum observed ratio",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "vec_min",
+    "version": 1,
+    "inputs": [
+      "vector"
+    ],
+    "scope": "point",
+    "missing": "finite_elements_no_coverage_missing",
+    "rule": "Minimum observed ratio",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "vec_std_dev",
+    "version": 1,
+    "inputs": [
+      "vector"
+    ],
+    "scope": "point",
+    "missing": "finite_elements_no_coverage_missing",
+    "rule": "Population standard deviation of observed ratios",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "vec_sum",
+    "version": 1,
+    "inputs": [
+      "vector"
+    ],
+    "scope": "point",
+    "missing": "finite_elements_no_coverage_missing",
+    "rule": "Sum of observed ratios",
+    "units": "ratio",
+    "history": "no_history"
+  },
+  {
+    "name": "where",
+    "version": 1,
+    "inputs": [
+      "predicate",
+      "number",
+      "number"
+    ],
+    "scope": "point",
+    "missing": "propagate",
+    "rule": "",
+    "units": "choice_units",
+    "history": "no_history"
+  }
+]

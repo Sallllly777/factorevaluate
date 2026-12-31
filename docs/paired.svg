@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 405" width="1120" height="405" role="img">
+<title>四组收益配对差与 95% 循环区块重采样区间</title>
+<rect width="1120" height="405" rx="16" fill="#f2f7f6"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#143c37">
+<text x="32" y="42" font-size="25" font-weight="700" text-anchor="start" fill="#143c37">提案方式与历史经验的收益差</text>
+<text x="1085" y="42" font-size="17" font-weight="400" text-anchor="end" fill="#4b6965">每边 5 bp    /    单位 bp</text>
+<text x="32" y="88" font-size="16" font-weight="600" text-anchor="start" fill="#143c37">对照组别</text>
+<text x="1055" y="88" font-size="16" font-weight="600" text-anchor="end" fill="#143c37">净差     [ 95% 区间 ]</text>
+<path d="M369.0 98V328" stroke="#d1dfdc" stroke-width="1.5"/>
+<text x="369.0" y="88" font-size="16" font-weight="400" text-anchor="middle" fill="#496a65">-200</text>
+<path d="M492.0 98V328" stroke="#d1dfdc" stroke-width="1.5"/>
+<text x="492.0" y="88" font-size="16" font-weight="400" text-anchor="middle" fill="#496a65">-100</text>
+<path d="M615.0 98V328" stroke="#486761" stroke-width="1.5"/>
+<text x="615.0" y="88" font-size="16" font-weight="400" text-anchor="middle" fill="#496a65">0</text>
+<path d="M738.0 98V328" stroke="#d1dfdc" stroke-width="1.5"/>
+<text x="738.0" y="88" font-size="16" font-weight="400" text-anchor="middle" fill="#496a65">100</text>
+<text x="32" y="133" font-size="18" font-weight="400" text-anchor="start" fill="#143c37">模型加记忆 − 规则加记忆</text>
+<path d="M447.413 127 H704.126 M447.413 121v12 M704.126 121v12" stroke="#b04d34" stroke-width="3"/>
+<circle cx="577.473" cy="127" r="7" fill="#b04d34" stroke="#fff" stroke-width="2"/>
+<text x="1081" y="133" font-size="17" font-weight="600" text-anchor="end" fill="#b04d34">-30.51   [-136.25, 72.46]</text>
+<text x="32" y="190" font-size="18" font-weight="400" text-anchor="start" fill="#143c37">模型加记忆 − 模型</text>
+<path d="M601.691 184 H772.169 M601.691 178v12 M772.169 178v12" stroke="#007564" stroke-width="3"/>
+<circle cx="681.42" cy="184" r="7" fill="#007564" stroke="#fff" stroke-width="2"/>
+<text x="1081" y="190" font-size="17" font-weight="600" text-anchor="end" fill="#007564">+54.00   [-10.82, 127.78]</text>
+<text x="32" y="247" font-size="18" font-weight="400" text-anchor="start" fill="#143c37">规则加记忆 − 规则</text>
+<path d="M599.182 241 H633.327 M599.182 235v12 M633.327 235v12" stroke="#007564" stroke-width="3"/>
+<circle cx="616.611" cy="241" r="7" fill="#007564" stroke="#fff" stroke-width="2"/>
+<text x="1081" y="247" font-size="17" font-weight="600" text-anchor="end" fill="#007564">+1.31   [-12.86, 14.90]</text>
+<text x="32" y="304" font-size="18" font-weight="400" text-anchor="start" fill="#143c37">模型 − 规则</text>
+<path d="M332.752 298 H688.124 M332.752 292v12 M688.124 292v12" stroke="#b04d34" stroke-width="3"/>
+<circle cx="512.664" cy="298" r="7" fill="#b04d34" stroke="#fff" stroke-width="2"/>
+<text x="1081" y="304" font-size="17" font-weight="600" text-anchor="end" fill="#b04d34">-83.20   [-229.47, 59.45]</text>
+<text x="32" y="376" font-size="17" font-weight="400" text-anchor="start" fill="#486660">82 个留出日  ·  10 日循环区块  ·  5,000 次配对抽样  ·  圆点表示实际差额，横线表示区间。</text>
+</g></svg>

@@ -1,0 +1,35 @@
+{
+  "protocol": "cn5-v1",
+  "block": 120,
+  "gap": 2,
+  "minimum": 2,
+  "positive": 3,
+  "negative": 2,
+  "arms": [
+    "R0",
+    "cold",
+    "R1",
+    "count"
+  ],
+  "modes": [
+    "pool",
+    "loop"
+  ],
+  "bootstrap_days": 20,
+  "bootstrap_reps": 5000,
+  "seed": 57,
+  "accounting": "cn-regular-cash-2024-25",
+  "fees_bp": {
+    "handling": 0.341,
+    "regulatory": 0.2,
+    "transfer": 0.1,
+    "stamp_sell": 5
+  },
+  "budget": {
+    "expressions": 24,
+    "accounts": 6,
+    "model_calls": 0,
+    "tokens": 0,
+    "micro_cny": 0
+  }
+}
