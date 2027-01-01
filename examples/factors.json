@@ -1,0 +1,7 @@
+{
+    "A": "cs_rank(neg(delta(close,3)))",
+    "B": "cs_rank(neg(ts_mean(close_location(high,low,close),3)))",
+    "R": "mul(cs_rank(neg(delta(close,3))),cs_rank(neg(ts_mean(close_location(high,low,close),3))))",
+    "V": "cs_rank(safe_div(volume,ts_mean(volume,20)))",
+    "AV": "cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20))"
+}

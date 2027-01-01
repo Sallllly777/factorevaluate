@@ -1,0 +1,55 @@
+[
+  {
+    "symbol": "SH600705",
+    "last_active": "2025-04-02",
+    "last_bar": "2025-05-26",
+    "delist": "2025-05-27",
+    "type": "cash_option",
+    "conditional_cash": 3.54,
+    "record_date": "2025-04-22",
+    "election_start": "2025-04-23",
+    "election_end": "2025-04-25",
+    "results_announced": "2025-04-28",
+    "transfer_announced": "2025-04-29",
+    "source": [
+      "2025-04-23/1223216547",
+      "2025-04-29/1223361231",
+      "2025-05-22/1223629355"
+    ]
+  },
+  {
+    "symbol": "SH600837",
+    "last_active": "2025-02-05",
+    "last_bar": "2025-03-04",
+    "delist": "2025-03-04",
+    "type": "exchange",
+    "into": "SH601211",
+    "ratio": 0.62,
+    "listed": "2025-03-17",
+    "record_date": "2025-03-03",
+    "registration_certificate_received": "2025-03-13",
+    "allocation_rule": "largest_remainder_random_ties",
+    "source": [
+      "2025-02-25/1222638580",
+      "2025-03-01/1222675645",
+      "2025-03-14/1222789432"
+    ]
+  },
+  {
+    "symbol": "SH601989",
+    "last_active": "2025-08-12",
+    "last_bar": "2025-09-04",
+    "delist": "2025-09-05",
+    "type": "exchange",
+    "into": "SH600150",
+    "ratio": 0.1339,
+    "listed": "2025-09-16",
+    "record_date": "2025-09-04",
+    "registration_certificate_received": "2025-09-11",
+    "allocation_rule": "largest_remainder_random_ties",
+    "source": [
+      "2025-09-04/1224636675",
+      "2025-09-12/1224653312"
+    ]
+  }
+]

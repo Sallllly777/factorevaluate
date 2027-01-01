@@ -16,6 +16,10 @@ jobs:
         with:
           node-version: '22'
       - run: python -B lab.py verify
+      - run: node research/7e/check.cjs
+      - run: python -m pip install -r research/7e/requirements.txt
+      - run: python -B research/7e/verify7e.py
+      - run: python -B -m pytest -q -p no:cacheprovider research/7e/test7e.py
       - run: python -B -m unittest workbench.test_lab workbench.test62
       - run: node workbench/test62.js
       - run: node workbench/test_home.js

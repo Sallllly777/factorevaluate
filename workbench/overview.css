@@ -25,3 +25,6 @@
  .scroll{max-width:100%}
  .query6e label{font-size:12px}.query6e select{font-size:12px}.lab .pair6{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+.highlight7{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#103934;color:#b9ded5;text-decoration:none;padding:16px 22px;border-radius:12px;font-size:13px;margin:12px 0 18px}
+.highlight7 b{color:white;font-size:17px;font-weight:600}.highlight7 strong{color:#96f0d2}.highlight7:hover{background:#174942}
+@media(max-width:600px){.highlight7 span:first-child{width:100%}}

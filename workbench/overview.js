@@ -35,9 +35,10 @@ function home6e(){
  const max=Math.max(...effects.map(d=>Math.abs(d[1])));
  const comp=`${arms[a]} − ${arms[b]}`;
  return `<div class="row title"><div><div class="eyebrow">实验 A　 /　沪深300　 ·　 2025 年留出期</div><h1>因子进化带来了多少收益？</h1></div>
- <div class="tabs"><a class="btn" href="#v=cases&seed=CN03&arm=LM">逐代看 CN03 →</a><a class="btn strong" href="#v=task">＋　启动新研究</a></div></div>
+ <div class="tabs">${typeof location==='undefined'||location.protocol==='file:'||location.protocol==='https:'?'<a class="btn" href="research/7e/index.html">长仓组合与成本 →</a>':''}<a class="btn" href="#v=cases&seed=CN03&arm=LM">逐代看 CN03 →</a><a class="btn strong" href="#v=task">＋　启动新研究</a></div></div>
  <div class="scope6e"><span>36 个父本</span><span>每组 216 个候选</span><span>三代进化</span><span>82 个留出日</span><span>五日调仓</span><span>历史多空模拟</span></div>
- <div class="grid6e"><div class="panel first6e"><div class="row"><h2>累计净收益 <small> / bp</small></h2><button id="csv6e">↓ 两组日账</button></div>
+ <a class="highlight7" href="#v=pnl&pool=hs300&m=joint&s=gate&w=25&fee=5"><span><b>组合实验　·　程序与模型协同搜索</b><br>沪深300　/　696 个信号日　/　25% 替代仓</span><span><b>+26.56%</b><br>累计模拟净收益</span><span><b>+26.47 bp</b><br>相对同仓位程序组</span><strong>查看收益归因 ↗</strong></a>
+  <div class="grid6e"><div class="panel first6e"><div class="row"><h2>累计净收益 <small> / bp</small></h2><button id="csv6e">↓ 两组日账</button></div>
  <div class="query6e">${opt("比较","pair",pairs6e)}${opt("每边费用","fee",{"0":"0 bp","5":"5 bp","10":"10 bp","15":"15 bp"})}</div>
  <div class="legend6e"><b>━　${arms[a]}　${signed(x.net)}</b><b>┄　${arms[b]}　${signed(y.net)}</b></div>
  ${plot6e(x,y)}

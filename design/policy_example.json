@@ -1,0 +1,80 @@
+{
+  "document_kind": "design_fixture_not_a_trained_policy",
+  "version": "0.1",
+  "task": {
+    "id": "local_reversal",
+    "market": "CN_equity_daily_demo",
+    "backend": "local",
+    "allow_external_history": false,
+    "inputs": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume"
+    ],
+    "signal_at": "close_t",
+    "enter": "open_t+1",
+    "exit": "open_t+2",
+    "anchor": "three_day_reversal",
+    "goal": "improve_after_cost_incremental_return"
+  },
+  "locked": {
+    "candidate_slots": 24,
+    "initial": 6,
+    "generations": 3,
+    "slots_per_generation": 6,
+    "full_evaluations": 6,
+    "controls_reserved_per_generation": 2,
+    "model_calls_max": 4,
+    "tokens_max": 12000,
+    "allow_execution_of_model_code": false,
+    "validation_visible_to_agent": false
+  },
+  "parent_policy": {
+    "id": "v0",
+    "weights": {
+      "search_quality": 0.35,
+      "novelty": 0.2,
+      "robustness": 0.15,
+      "descendant_yield": 0.2,
+      "uncertainty": 0.1
+    },
+    "max_one_family": 2
+  },
+  "evidence_example": {
+    "origin": "brain_history_only",
+    "observations": [
+      "rev05",
+      "rev13",
+      "rev16",
+      "rev17",
+      "rev18",
+      "rev19"
+    ],
+    "claim": "Testing a volume-weight edit did not resolve the measured correlation failure.",
+    "unobserved": [
+      "I+C",
+      "R+C"
+    ]
+  },
+  "proposal_example": {
+    "base": "v0",
+    "action": "reallocate_parent_weights",
+    "from": "search_quality",
+    "to": "novelty",
+    "amount": 0.1,
+    "scope": "local_reversal",
+    "rationale": "Test whether less redundant parents improve the yield of independent descendants.",
+    "rollback_on": "no_paired_development_gain_or_guardrail_failure",
+    "status": "unvalidated"
+  },
+  "local_control_example": {
+    "hypothesis": "test price reversal conditional on low close location",
+    "parent": "mul(cs_rank(neg(delta(close,3))),cs_rank(neg(ts_mean(close_location(high,low,close),3))))",
+    "comparator": "cs_rank(neg(ts_mean(close_location(high,low,close),3)))",
+    "edit": "remove_price_reversal",
+    "common_mask": true,
+    "benchmark_unchanged": true
+  }
+}

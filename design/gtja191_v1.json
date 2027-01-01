@@ -1,0 +1,3731 @@
+{
+  "book": "https://guorn.com/static/upload/file/3/134065454575605.pdf",
+  "source": "https://raw.githubusercontent.com/wukan1986/ta_cn/main/ta_cn/alphas/alpha191.py",
+  "date": "2026-12-28",
+  "note": "Table 6 vs ta_cn signatures. expression is whitespace-normalized MIT code for matching single-return functions only. window_hint is a numeric argument hint, not lookback.",
+  "items": [
+    {
+      "id": 1,
+      "page": 11,
+      "ta_line": 12,
+      "inputs": [
+        "OPEN",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELTA",
+        "LOG",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "identical",
+      "expression": "(-1*CORR(RANK(DELTA(LOG(VOLUME),1)),RANK(((CLOSE-OPEN)/OPEN)),6))"
+    },
+    {
+      "id": 2,
+      "page": 11,
+      "ta_line": 16,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELTA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 1,
+      "match": "identical",
+      "expression": "(-1*DELTA((((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW)),1))"
+    },
+    {
+      "id": 3,
+      "page": 11,
+      "ta_line": 20,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MAX",
+        "MIN",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 4,
+      "page": 11,
+      "ta_line": 28,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "MEAN",
+        "STD",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 5,
+      "page": 11,
+      "ta_line": 40,
+      "inputs": [
+        "HIGH",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "TSMAX",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 6,
+      "page": 11,
+      "ta_line": 46,
+      "inputs": [
+        "OPEN",
+        "HIGH"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "RANK",
+        "SIGN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 4,
+      "match": "other"
+    },
+    {
+      "id": 7,
+      "page": 11,
+      "ta_line": 51,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "MAX",
+        "MIN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 3,
+      "match": "other"
+    },
+    {
+      "id": 8,
+      "page": 11,
+      "ta_line": 60,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 4,
+      "match": "other"
+    },
+    {
+      "id": 9,
+      "page": 11,
+      "ta_line": 65,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 7,
+      "match": "other"
+    },
+    {
+      "id": 10,
+      "page": 11,
+      "ta_line": 70,
+      "inputs": [
+        "CLOSE",
+        "RET"
+      ],
+      "paper_tokens": [
+        "MAX",
+        "RANK",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 11,
+      "page": 11,
+      "ta_line": 76,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 12,
+      "page": 11,
+      "ta_line": 82,
+      "inputs": [
+        "OPEN",
+        "CLOSE",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 10,
+      "match": "other"
+    },
+    {
+      "id": 13,
+      "page": 11,
+      "ta_line": 87,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VWAP"
+      ],
+      "paper_tokens": [],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 0,
+      "match": "different"
+    },
+    {
+      "id": 14,
+      "page": 11,
+      "ta_line": 92,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "identical",
+      "expression": "CLOSE-DELAY(CLOSE,5)"
+    },
+    {
+      "id": 15,
+      "page": 11,
+      "ta_line": 97,
+      "inputs": [
+        "OPEN",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 1,
+      "match": "identical",
+      "expression": "OPEN/DELAY(CLOSE,1)-1"
+    },
+    {
+      "id": 16,
+      "page": 11,
+      "ta_line": 101,
+      "inputs": [
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK",
+        "TSMAX"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 17,
+      "page": 11,
+      "ta_line": 107,
+      "inputs": [
+        "CLOSE",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "MAX",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 15,
+      "match": "different"
+    },
+    {
+      "id": 18,
+      "page": 11,
+      "ta_line": 112,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "identical",
+      "expression": "CLOSE/DELAY(CLOSE,5)"
+    },
+    {
+      "id": 19,
+      "page": 11,
+      "ta_line": 116,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 20,
+      "page": 11,
+      "ta_line": 124,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 21,
+      "page": 11,
+      "ta_line": 129,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN",
+        "REGBETA",
+        "SEQUENCE"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "different"
+    },
+    {
+      "id": 22,
+      "page": 11,
+      "ta_line": 134,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "SMEAN"
+      ],
+      "review": [
+        "SMEAN"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 23,
+      "page": 11,
+      "ta_line": 141,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 24,
+      "page": 11,
+      "ta_line": 151,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "identical",
+      "expression": "SMA(CLOSE-DELAY(CLOSE,5),5,1)"
+    },
+    {
+      "id": 25,
+      "page": 11,
+      "ta_line": 155,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "RET"
+      ],
+      "paper_tokens": [
+        "DECAYLINEAR",
+        "DELTA",
+        "MEAN",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 250,
+      "match": "other"
+    },
+    {
+      "id": 26,
+      "page": 11,
+      "ta_line": 164,
+      "inputs": [
+        "CLOSE",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 230,
+      "match": "other"
+    },
+    {
+      "id": 27,
+      "page": 11,
+      "ta_line": 171,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "WMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 28,
+      "page": 11,
+      "ta_line": 177,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MAX",
+        "SMA",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 9,
+      "match": "other"
+    },
+    {
+      "id": 29,
+      "page": 11,
+      "ta_line": 186,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 30,
+      "page": 11,
+      "ta_line": 192,
+      "inputs": [
+        "CLOSE",
+        "MKT",
+        "SMB",
+        "HML"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "REGRESI",
+        "WMA"
+      ],
+      "review": [],
+      "external": [
+        "HML",
+        "MKT",
+        "SMB"
+      ],
+      "proxy": false,
+      "window_hint": 60,
+      "match": "different"
+    },
+    {
+      "id": 31,
+      "page": 11,
+      "ta_line": 196,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 32,
+      "page": 11,
+      "ta_line": 202,
+      "inputs": [
+        "HIGH",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 3,
+      "match": "other"
+    },
+    {
+      "id": 33,
+      "page": 11,
+      "ta_line": 207,
+      "inputs": [
+        "LOW",
+        "VOLUME",
+        "RET"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "RANK",
+        "SUM",
+        "TSMIN",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 240,
+      "match": "other"
+    },
+    {
+      "id": 34,
+      "page": 11,
+      "ta_line": 216,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "identical",
+      "expression": "MEAN(CLOSE,12)/CLOSE"
+    },
+    {
+      "id": 35,
+      "page": 11,
+      "ta_line": 220,
+      "inputs": [
+        "OPEN",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MIN",
+        "RANK"
+      ],
+      "review": [
+        "unbalanced"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 15,
+      "match": "other"
+    },
+    {
+      "id": 36,
+      "page": 12,
+      "ta_line": 228,
+      "inputs": [
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 37,
+      "page": 12,
+      "ta_line": 235,
+      "inputs": [
+        "OPEN",
+        "RET"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "other"
+    },
+    {
+      "id": 38,
+      "page": 12,
+      "ta_line": 240,
+      "inputs": [
+        "HIGH"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 39,
+      "page": 12,
+      "ta_line": 245,
+      "inputs": [
+        "OPEN",
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MEAN",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 180,
+      "match": "other"
+    },
+    {
+      "id": 40,
+      "page": 12,
+      "ta_line": 254,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 26,
+      "match": "other"
+    },
+    {
+      "id": 41,
+      "page": 12,
+      "ta_line": 260,
+      "inputs": [
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "MAX",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 5,
+      "match": "identical",
+      "expression": "(RANK(MAX(DELTA((VWAP),3),5))*-1)"
+    },
+    {
+      "id": 42,
+      "page": 12,
+      "ta_line": 264,
+      "inputs": [
+        "HIGH",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "identical",
+      "expression": "((-1*RANK(STD(HIGH,10)))*CORR(HIGH,VOLUME,10))"
+    },
+    {
+      "id": 43,
+      "page": 12,
+      "ta_line": 269,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 44,
+      "page": 12,
+      "ta_line": 274,
+      "inputs": [
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MEAN",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 15,
+      "match": "other"
+    },
+    {
+      "id": 45,
+      "page": 12,
+      "ta_line": 282,
+      "inputs": [
+        "OPEN",
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELTA",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 150,
+      "match": "other"
+    },
+    {
+      "id": 46,
+      "page": 12,
+      "ta_line": 289,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 24,
+      "match": "identical",
+      "expression": "(MEAN(CLOSE,3)+MEAN(CLOSE,6)+MEAN(CLOSE,12)+MEAN(CLOSE,24))/(4*CLOSE)"
+    },
+    {
+      "id": 47,
+      "page": 12,
+      "ta_line": 293,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 9,
+      "match": "other"
+    },
+    {
+      "id": 48,
+      "page": 12,
+      "ta_line": 299,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "RANK",
+        "SIGN",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 49,
+      "page": 12,
+      "ta_line": 309,
+      "inputs": [
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 50,
+      "page": 12,
+      "ta_line": 322,
+      "inputs": [
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 51,
+      "page": 12,
+      "ta_line": 338,
+      "inputs": [
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 52,
+      "page": 12,
+      "ta_line": 351,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "L",
+        "MAX",
+        "SUM"
+      ],
+      "review": [
+        "L"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 26,
+      "match": "other"
+    },
+    {
+      "id": 53,
+      "page": 12,
+      "ta_line": 362,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "COUNT",
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "identical",
+      "expression": "COUNT(CLOSE>DELAY(CLOSE,1),12)/12*100"
+    },
+    {
+      "id": 54,
+      "page": 12,
+      "ta_line": 366,
+      "inputs": [
+        "OPEN",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "CORR",
+        "RANK",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "other"
+    },
+    {
+      "id": 55,
+      "page": 12,
+      "ta_line": 373,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 56,
+      "page": 12,
+      "ta_line": 395,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK",
+        "SUM",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 40,
+      "match": "other"
+    },
+    {
+      "id": 57,
+      "page": 12,
+      "ta_line": 403,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 9,
+      "match": "other"
+    },
+    {
+      "id": 58,
+      "page": 12,
+      "ta_line": 410,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "COUNT",
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "COUNT(CLOSE>DELAY(CLOSE,1),20)/20*100"
+    },
+    {
+      "id": 59,
+      "page": 13,
+      "ta_line": 414,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MAX",
+        "MIN",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 60,
+      "page": 13,
+      "ta_line": 423,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "different"
+    },
+    {
+      "id": 61,
+      "page": 13,
+      "ta_line": 427,
+      "inputs": [
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MAX",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 80,
+      "match": "other"
+    },
+    {
+      "id": 62,
+      "page": 13,
+      "ta_line": 436,
+      "inputs": [
+        "HIGH",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "identical",
+      "expression": "(-1*CORR(HIGH,RANK(VOLUME),5))"
+    },
+    {
+      "id": 63,
+      "page": 13,
+      "ta_line": 440,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 64,
+      "page": 13,
+      "ta_line": 445,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "MAX",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 65,
+      "page": 13,
+      "ta_line": 454,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "identical",
+      "expression": "MEAN(CLOSE,6)/CLOSE"
+    },
+    {
+      "id": 66,
+      "page": 13,
+      "ta_line": 458,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 67,
+      "page": 13,
+      "ta_line": 464,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 24,
+      "match": "other"
+    },
+    {
+      "id": 68,
+      "page": 13,
+      "ta_line": 469,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 15,
+      "match": "other"
+    },
+    {
+      "id": 69,
+      "page": 13,
+      "ta_line": 475,
+      "inputs": [
+        "DTM",
+        "DBM"
+      ],
+      "paper_tokens": [
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 70,
+      "page": 13,
+      "ta_line": 483,
+      "inputs": [
+        "AMOUNT"
+      ],
+      "paper_tokens": [
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "identical",
+      "expression": "STD(AMOUNT,6)"
+    },
+    {
+      "id": 71,
+      "page": 13,
+      "ta_line": 487,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 24,
+      "match": "other"
+    },
+    {
+      "id": 72,
+      "page": 13,
+      "ta_line": 493,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 15,
+      "match": "other"
+    },
+    {
+      "id": 73,
+      "page": 13,
+      "ta_line": 499,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "MEAN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 30,
+      "match": "other"
+    },
+    {
+      "id": 74,
+      "page": 13,
+      "ta_line": 507,
+      "inputs": [
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 40,
+      "match": "other"
+    },
+    {
+      "id": 75,
+      "page": 13,
+      "ta_line": 516,
+      "inputs": [
+        "OPEN",
+        "CLOSE",
+        "BANCHMARKINDEXOPEN",
+        "BANCHMARKINDEXCLOSE"
+      ],
+      "paper_tokens": [
+        "COUNT"
+      ],
+      "review": [],
+      "external": [
+        "BANCHMARKINDEXCLOSE",
+        "BANCHMARKINDEXOPEN"
+      ],
+      "proxy": false,
+      "window_hint": 50,
+      "match": "other"
+    },
+    {
+      "id": 76,
+      "page": 13,
+      "ta_line": 524,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MEAN",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 77,
+      "page": 13,
+      "ta_line": 529,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "MEAN",
+        "MIN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 40,
+      "match": "other"
+    },
+    {
+      "id": 78,
+      "page": 13,
+      "ta_line": 537,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "MA",
+        "MEAN"
+      ],
+      "review": [
+        "MA"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 79,
+      "page": 13,
+      "ta_line": 545,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 80,
+      "page": 13,
+      "ta_line": 550,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 81,
+      "page": 13,
+      "ta_line": 556,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 21,
+      "match": "identical",
+      "expression": "SMA(VOLUME,21,2)"
+    },
+    {
+      "id": 82,
+      "page": 13,
+      "ta_line": 561,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 83,
+      "page": 13,
+      "ta_line": 567,
+      "inputs": [
+        "HIGH",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "COVIANCE",
+        "RANK"
+      ],
+      "review": [
+        "COVIANCE"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 84,
+      "page": 13,
+      "ta_line": 573,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 85,
+      "page": 13,
+      "ta_line": 578,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "MEAN",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 86,
+      "page": 13,
+      "ta_line": 584,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 87,
+      "page": 13,
+      "ta_line": 595,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DECAYLINEAR",
+        "DELTA",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 11,
+      "match": "other"
+    },
+    {
+      "id": 88,
+      "page": 13,
+      "ta_line": 603,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 89,
+      "page": 13,
+      "ta_line": 609,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 27,
+      "match": "other"
+    },
+    {
+      "id": 90,
+      "page": 13,
+      "ta_line": 614,
+      "inputs": [
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 91,
+      "page": 13,
+      "ta_line": 620,
+      "inputs": [
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MAX",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 40,
+      "match": "other"
+    },
+    {
+      "id": 92,
+      "page": 14,
+      "ta_line": 626,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MAX",
+        "MEAN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 180,
+      "match": "other"
+    },
+    {
+      "id": 93,
+      "page": 14,
+      "ta_line": 635,
+      "inputs": [
+        "OPEN",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 94,
+      "page": 14,
+      "ta_line": 642,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 30,
+      "match": "other"
+    },
+    {
+      "id": 95,
+      "page": 14,
+      "ta_line": 647,
+      "inputs": [
+        "AMOUNT"
+      ],
+      "paper_tokens": [
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "STD(AMOUNT,20)"
+    },
+    {
+      "id": 96,
+      "page": 14,
+      "ta_line": 652,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 9,
+      "match": "other"
+    },
+    {
+      "id": 97,
+      "page": 14,
+      "ta_line": 659,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "identical",
+      "expression": "STD(VOLUME,10)"
+    },
+    {
+      "id": 98,
+      "page": 14,
+      "ta_line": 663,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "DELTA",
+        "SUM",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 100,
+      "match": "other"
+    },
+    {
+      "id": 99,
+      "page": 14,
+      "ta_line": 670,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "COVIANCE",
+        "RANK"
+      ],
+      "review": [
+        "COVIANCE"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 100,
+      "page": 14,
+      "ta_line": 676,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "STD(VOLUME,20)"
+    },
+    {
+      "id": 101,
+      "page": 14,
+      "ta_line": 680,
+      "inputs": [
+        "HIGH",
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 37,
+      "match": "other"
+    },
+    {
+      "id": 102,
+      "page": 14,
+      "ta_line": 689,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 103,
+      "page": 14,
+      "ta_line": 695,
+      "inputs": [
+        "LOW"
+      ],
+      "paper_tokens": [
+        "LOWDAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "((20-LOWDAY(LOW,20))/20)*100"
+    },
+    {
+      "id": 104,
+      "page": 14,
+      "ta_line": 699,
+      "inputs": [
+        "HIGH",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELTA",
+        "RANK",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "(-1*(DELTA(CORR(HIGH,VOLUME,5),5)*RANK(STD(CLOSE,20))))"
+    },
+    {
+      "id": 105,
+      "page": 14,
+      "ta_line": 704,
+      "inputs": [
+        "OPEN",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "identical",
+      "expression": "(-1*CORR(RANK(OPEN),RANK(VOLUME),10))"
+    },
+    {
+      "id": 106,
+      "page": 14,
+      "ta_line": 709,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "CLOSE-DELAY(CLOSE,20)"
+    },
+    {
+      "id": 107,
+      "page": 14,
+      "ta_line": 713,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 1,
+      "match": "other"
+    },
+    {
+      "id": 108,
+      "page": 14,
+      "ta_line": 720,
+      "inputs": [
+        "HIGH",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "MIN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 120,
+      "match": "other"
+    },
+    {
+      "id": 109,
+      "page": 14,
+      "ta_line": 727,
+      "inputs": [
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "other"
+    },
+    {
+      "id": 110,
+      "page": 14,
+      "ta_line": 732,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 111,
+      "page": 14,
+      "ta_line": 737,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "SMA",
+        "VOL"
+      ],
+      "review": [
+        "VOL"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 11,
+      "match": "other"
+    },
+    {
+      "id": 112,
+      "page": 14,
+      "ta_line": 745,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 113,
+      "page": 14,
+      "ta_line": 756,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELAY",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 114,
+      "page": 14,
+      "ta_line": 764,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 115,
+      "page": 14,
+      "ta_line": 772,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 30,
+      "match": "other"
+    },
+    {
+      "id": 116,
+      "page": 14,
+      "ta_line": 781,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "REGBETA",
+        "SEQUENCE"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "different"
+    },
+    {
+      "id": 117,
+      "page": 14,
+      "ta_line": 785,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME",
+        "RET"
+      ],
+      "paper_tokens": [
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 32,
+      "match": "other"
+    },
+    {
+      "id": 118,
+      "page": 14,
+      "ta_line": 791,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "SUM(HIGH-OPEN,20)/SUM(OPEN-LOW,20)*100"
+    },
+    {
+      "id": 119,
+      "page": 14,
+      "ta_line": 795,
+      "inputs": [
+        "OPEN",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "MEAN",
+        "MIN",
+        "RANK",
+        "SUM",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 26,
+      "match": "other"
+    },
+    {
+      "id": 120,
+      "page": 14,
+      "ta_line": 804,
+      "inputs": [
+        "CLOSE",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 0,
+      "match": "identical",
+      "expression": "(RANK((VWAP-CLOSE))/RANK((VWAP+CLOSE)))"
+    },
+    {
+      "id": 121,
+      "page": 14,
+      "ta_line": 809,
+      "inputs": [
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "MIN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 122,
+      "page": 14,
+      "ta_line": 817,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "LOG",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 13,
+      "match": "other"
+    },
+    {
+      "id": 123,
+      "page": 14,
+      "ta_line": 825,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 124,
+      "page": 14,
+      "ta_line": 834,
+      "inputs": [
+        "CLOSE",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DECAYLINEAR",
+        "RANK",
+        "TSMAX"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 30,
+      "match": "identical",
+      "expression": "(CLOSE-VWAP)/DECAYLINEAR(RANK(TSMAX(CLOSE,30)),2)"
+    },
+    {
+      "id": 125,
+      "page": 15,
+      "ta_line": 838,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 80,
+      "match": "other"
+    },
+    {
+      "id": 126,
+      "page": 15,
+      "ta_line": 848,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 0,
+      "match": "identical",
+      "expression": "(CLOSE+HIGH+LOW)/3"
+    },
+    {
+      "id": 127,
+      "page": 15,
+      "ta_line": 852,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MAX",
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 128,
+      "page": 15,
+      "ta_line": 858,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 14,
+      "match": "other"
+    },
+    {
+      "id": 129,
+      "page": 15,
+      "ta_line": 869,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 130,
+      "page": 15,
+      "ta_line": 874,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 40,
+      "match": "other"
+    },
+    {
+      "id": 131,
+      "page": 15,
+      "ta_line": 883,
+      "inputs": [
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELAT",
+        "MEAN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [
+        "DELAT"
+      ],
+      "external": [],
+      "proxy": true,
+      "window_hint": 50,
+      "match": "other"
+    },
+    {
+      "id": 132,
+      "page": 15,
+      "ta_line": 889,
+      "inputs": [
+        "AMOUNT"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "MEAN(AMOUNT,20)"
+    },
+    {
+      "id": 133,
+      "page": 15,
+      "ta_line": 893,
+      "inputs": [
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "HIGHDAY",
+        "LOWDAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "((20-HIGHDAY(HIGH,20))/20)*100-((20-LOWDAY(LOW,20))/20)*100"
+    },
+    {
+      "id": 134,
+      "page": 15,
+      "ta_line": 898,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 135,
+      "page": 15,
+      "ta_line": 903,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "SMA(DELAY(CLOSE/DELAY(CLOSE,20),1),20,1)"
+    },
+    {
+      "id": 136,
+      "page": 15,
+      "ta_line": 908,
+      "inputs": [
+        "OPEN",
+        "VOLUME",
+        "RET"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELTA",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "identical",
+      "expression": "((-1*RANK(DELTA(RET,3)))*CORR(OPEN,VOLUME,10))"
+    },
+    {
+      "id": 137,
+      "page": 15,
+      "ta_line": 912,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 1,
+      "match": "other"
+    },
+    {
+      "id": 138,
+      "page": 15,
+      "ta_line": 933,
+      "inputs": [
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "DELTA",
+        "MEAN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 139,
+      "page": 15,
+      "ta_line": 942,
+      "inputs": [
+        "OPEN",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 10,
+      "match": "identical",
+      "expression": "(-1*CORR(OPEN,VOLUME,10))"
+    },
+    {
+      "id": 140,
+      "page": 15,
+      "ta_line": 946,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DECAYLINEAR",
+        "MEAN",
+        "MIN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 141,
+      "page": 15,
+      "ta_line": 955,
+      "inputs": [
+        "HIGH",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 15,
+      "match": "other"
+    },
+    {
+      "id": 142,
+      "page": 15,
+      "ta_line": 960,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELTA",
+        "MEAN",
+        "RANK",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 143,
+      "page": 15,
+      "ta_line": 969,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SELF"
+      ],
+      "review": [
+        "SELF"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 1,
+      "match": "other"
+    },
+    {
+      "id": 144,
+      "page": 15,
+      "ta_line": 975,
+      "inputs": [
+        "CLOSE",
+        "AMOUNT"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "COUNT",
+        "DELAY",
+        "SUMIF"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 145,
+      "page": 15,
+      "ta_line": 986,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 26,
+      "match": "identical",
+      "expression": "(MEAN(VOLUME,9)-MEAN(VOLUME,26))/MEAN(VOLUME,12)*100"
+    },
+    {
+      "id": 146,
+      "page": 15,
+      "ta_line": 990,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 61,
+      "match": "other"
+    },
+    {
+      "id": 147,
+      "page": 15,
+      "ta_line": 1003,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN",
+        "REGBETA",
+        "SEQUENCE"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "different"
+    },
+    {
+      "id": 148,
+      "page": 15,
+      "ta_line": 1008,
+      "inputs": [
+        "OPEN",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK",
+        "SUM",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 149,
+      "page": 15,
+      "ta_line": 1015,
+      "inputs": [
+        "CLOSE",
+        "BANCHMARKINDEXCLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "FILTER",
+        "REGBETA"
+      ],
+      "review": [],
+      "external": [
+        "BANCHMARKINDEXCLOSE"
+      ],
+      "proxy": false,
+      "window_hint": 252,
+      "match": "other"
+    },
+    {
+      "id": 150,
+      "page": 15,
+      "ta_line": 1027,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 0,
+      "match": "identical",
+      "expression": "(CLOSE+HIGH+LOW)/3*VOLUME"
+    },
+    {
+      "id": 151,
+      "page": 15,
+      "ta_line": 1032,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "SMA(CLOSE-DELAY(CLOSE,20),20,1)"
+    },
+    {
+      "id": 152,
+      "page": 16,
+      "ta_line": 1036,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 26,
+      "match": "other"
+    },
+    {
+      "id": 153,
+      "page": 16,
+      "ta_line": 1045,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 24,
+      "match": "identical",
+      "expression": "(MEAN(CLOSE,3)+MEAN(CLOSE,6)+MEAN(CLOSE,12)+MEAN(CLOSE,24))/4"
+    },
+    {
+      "id": 154,
+      "page": 16,
+      "ta_line": 1049,
+      "inputs": [
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "MIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 180,
+      "match": "other"
+    },
+    {
+      "id": 155,
+      "page": 16,
+      "ta_line": 1056,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 27,
+      "match": "other"
+    },
+    {
+      "id": 156,
+      "page": 16,
+      "ta_line": 1061,
+      "inputs": [
+        "OPEN",
+        "LOW",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DECAYLINEAR",
+        "DELTA",
+        "MAX",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 5,
+      "match": "other"
+    },
+    {
+      "id": 157,
+      "page": 16,
+      "ta_line": 1071,
+      "inputs": [
+        "CLOSE",
+        "RET"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "DELTA",
+        "LOG",
+        "MIN",
+        "PROD",
+        "RANK",
+        "SUM",
+        "TSMIN",
+        "TSRANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 158,
+      "page": 16,
+      "ta_line": 1078,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 15,
+      "match": "other"
+    },
+    {
+      "id": 159,
+      "page": 16,
+      "ta_line": 1083,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "HGIH",
+        "MAX",
+        "MIN",
+        "SUM"
+      ],
+      "review": [
+        "HGIH"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 24,
+      "match": "other"
+    },
+    {
+      "id": 160,
+      "page": 16,
+      "ta_line": 1096,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "different"
+    },
+    {
+      "id": 161,
+      "page": 16,
+      "ta_line": 1101,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 162,
+      "page": 16,
+      "ta_line": 1107,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "MIN",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 163,
+      "page": 16,
+      "ta_line": 1120,
+      "inputs": [
+        "HIGH",
+        "CLOSE",
+        "VOLUME",
+        "VWAP",
+        "RET"
+      ],
+      "paper_tokens": [
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "RANK(((((-1*RET)*MEAN(VOLUME,20))*VWAP)*(HIGH-CLOSE)))"
+    },
+    {
+      "id": 164,
+      "page": 16,
+      "ta_line": 1124,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MIN",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 13,
+      "match": "other"
+    },
+    {
+      "id": 165,
+      "page": 16,
+      "ta_line": 1132,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MAX",
+        "MEAN",
+        "MIN",
+        "STD",
+        "SUMAC"
+      ],
+      "review": [
+        "SUMAC",
+        "stub"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 48,
+      "match": "other"
+    },
+    {
+      "id": 166,
+      "page": 16,
+      "ta_line": 1137,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 167,
+      "page": 16,
+      "ta_line": 1147,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 168,
+      "page": 16,
+      "ta_line": 1153,
+      "inputs": [
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "(-1*VOLUME/MEAN(VOLUME,20))"
+    },
+    {
+      "id": 169,
+      "page": 16,
+      "ta_line": 1157,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 26,
+      "match": "other"
+    },
+    {
+      "id": 170,
+      "page": 16,
+      "ta_line": 1165,
+      "inputs": [
+        "HIGH",
+        "CLOSE",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "RANK",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 171,
+      "page": 16,
+      "ta_line": 1172,
+      "inputs": [
+        "OPEN",
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 0,
+      "match": "different"
+    },
+    {
+      "id": 172,
+      "page": 16,
+      "ta_line": 1176,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "HD",
+        "LD",
+        "MEAN",
+        "SUM",
+        "TR"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 14,
+      "match": "other"
+    },
+    {
+      "id": 173,
+      "page": 16,
+      "ta_line": 1191,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "LOG",
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 13,
+      "match": "other"
+    },
+    {
+      "id": 174,
+      "page": 16,
+      "ta_line": 1197,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "SMA",
+        "STD"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "different"
+    },
+    {
+      "id": 175,
+      "page": 16,
+      "ta_line": 1202,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "MAX",
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "other"
+    },
+    {
+      "id": 176,
+      "page": 16,
+      "ta_line": 1207,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "RANK",
+        "TSMAX",
+        "TSMIN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 12,
+      "match": "other"
+    },
+    {
+      "id": 177,
+      "page": 16,
+      "ta_line": 1215,
+      "inputs": [
+        "HIGH"
+      ],
+      "paper_tokens": [
+        "HIGHDAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "((20-HIGHDAY(HIGH,20))/20)*100"
+    },
+    {
+      "id": 178,
+      "page": 16,
+      "ta_line": 1219,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "DELAY"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 1,
+      "match": "other"
+    },
+    {
+      "id": 179,
+      "page": 16,
+      "ta_line": 1225,
+      "inputs": [
+        "LOW",
+        "VOLUME",
+        "VWAP"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": true,
+      "window_hint": 50,
+      "match": "other"
+    },
+    {
+      "id": 180,
+      "page": 16,
+      "ta_line": 1231,
+      "inputs": [
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELTA",
+        "MEAN",
+        "SIGN",
+        "TSRANK"
+      ],
+      "review": [
+        "unbalanced"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 60,
+      "match": "other"
+    },
+    {
+      "id": 181,
+      "page": 17,
+      "ta_line": 1240,
+      "inputs": [
+        "CLOSE",
+        "BANCHMARKINDEXCLOSE"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MEAN",
+        "SUM"
+      ],
+      "review": [],
+      "external": [
+        "BANCHMARKINDEXCLOSE"
+      ],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 182,
+      "page": 17,
+      "ta_line": 1249,
+      "inputs": [
+        "OPEN",
+        "CLOSE",
+        "BANCHMARKINDEXCLOSE",
+        "BANCHMARKINDEXOPEN"
+      ],
+      "paper_tokens": [
+        "COUNT",
+        "OR"
+      ],
+      "review": [],
+      "external": [
+        "BANCHMARKINDEXCLOSE",
+        "BANCHMARKINDEXOPEN"
+      ],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 183,
+      "page": 17,
+      "ta_line": 1257,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "MAX",
+        "MEAN",
+        "MIN",
+        "STD",
+        "SUMAC"
+      ],
+      "review": [
+        "SUMAC",
+        "stub"
+      ],
+      "external": [],
+      "proxy": false,
+      "window_hint": 24,
+      "match": "other"
+    },
+    {
+      "id": 184,
+      "page": 17,
+      "ta_line": 1263,
+      "inputs": [
+        "OPEN",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "DELAY",
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 200,
+      "match": "other"
+    },
+    {
+      "id": 185,
+      "page": 17,
+      "ta_line": 1269,
+      "inputs": [
+        "OPEN",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "RANK"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 0,
+      "match": "different"
+    },
+    {
+      "id": 186,
+      "page": 17,
+      "ta_line": 1273,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "DELAY",
+        "HD",
+        "LD",
+        "MEAN",
+        "SUM",
+        "TR"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 14,
+      "match": "other"
+    },
+    {
+      "id": 187,
+      "page": 17,
+      "ta_line": 1291,
+      "inputs": [
+        "OPEN",
+        "HIGH"
+      ],
+      "paper_tokens": [
+        "DELAY",
+        "MAX",
+        "SUM"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 188,
+      "page": 17,
+      "ta_line": 1297,
+      "inputs": [
+        "HIGH",
+        "LOW"
+      ],
+      "paper_tokens": [
+        "SMA"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 11,
+      "match": "other"
+    },
+    {
+      "id": 189,
+      "page": 17,
+      "ta_line": 1303,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "ABS",
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 6,
+      "match": "identical",
+      "expression": "MEAN(ABS(CLOSE-MEAN(CLOSE,6)),6)"
+    },
+    {
+      "id": 190,
+      "page": 17,
+      "ta_line": 1307,
+      "inputs": [
+        "CLOSE"
+      ],
+      "paper_tokens": [
+        "COUNT",
+        "DELAY",
+        "LOG",
+        "SUMIF"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "other"
+    },
+    {
+      "id": 191,
+      "page": 17,
+      "ta_line": 1322,
+      "inputs": [
+        "HIGH",
+        "LOW",
+        "CLOSE",
+        "VOLUME"
+      ],
+      "paper_tokens": [
+        "CORR",
+        "MEAN"
+      ],
+      "review": [],
+      "external": [],
+      "proxy": false,
+      "window_hint": 20,
+      "match": "identical",
+      "expression": "((CORR(MEAN(VOLUME,20),LOW,5)+((HIGH+LOW)/2))-CLOSE)"
+    }
+  ]
+}

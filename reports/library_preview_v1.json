@@ -1,0 +1,900 @@
+{
+  "aliases": {
+    "A": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+    "AV": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+    "B": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+    "R": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+    "V": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+    "cap02": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66"
+  },
+  "calendar": [
+    "2022-04-07",
+    "2025-12-29",
+    907
+  ],
+  "evaluations": [
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "complete",
+      "metrics_digest": "32a989e082ac08e4b3b69d59a7464bc41f61237834f437d6325f2efd76dc1311",
+      "source_pointer": "/metrics/A/complete",
+      "stage": "complete",
+      "transform": "s"
+    },
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "matched",
+      "metrics_digest": "02c17b76d37e171d0d32646573216897a530024970b8af53b32ff03f68b84e98",
+      "source_pointer": "/metrics/A/industry",
+      "stage": "industry",
+      "transform": "group_neutralize(s,industry)"
+    },
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "matched",
+      "metrics_digest": "236fa1b3a6bb24238649f89c0d498e4981f034a488e3860638083318619bd409",
+      "source_pointer": "/metrics/A/joint",
+      "stage": "joint",
+      "transform": "cs_regression_neut(s,industry,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "matched",
+      "metrics_digest": "67f9f75f116b2f95ae1a36822d63b505cd7c644115ed743fa879253eb75c6212",
+      "source_pointer": "/metrics/A/raw",
+      "stage": "raw",
+      "transform": "s"
+    },
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "matched",
+      "metrics_digest": "758259ed1fea47578db111ff6e36705dc0d573b37028a438a7a1e0de8c0bc680",
+      "source_pointer": "/metrics/A/size",
+      "stage": "size",
+      "transform": "cs_resid(s,log_size)"
+    },
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "matched",
+      "metrics_digest": "ee785d3ea303653d9a67fdaa0e4f435a79eb51c36e66b78b6631f830c687390a",
+      "source_pointer": "/metrics/A/styles",
+      "stage": "styles",
+      "transform": "cs_style_neut(s,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+      "mask": "unrestricted",
+      "metrics_digest": "c634c471793ed09bb39cb7a3af7ed3cfd1e35ac33db24a5683937f7658b65c48",
+      "source_pointer": "/metrics/A/unrestricted",
+      "stage": "unrestricted",
+      "transform": "s"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "complete",
+      "metrics_digest": "7d20e49d2d189296627a3260ea9e9c24939435187fd2653a2dba37b544ebed3a",
+      "source_pointer": "/metrics/B/complete",
+      "stage": "complete",
+      "transform": "s"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "matched",
+      "metrics_digest": "f01e06b80ff6adcf6a3915cfb75a4c0aadfecbef39f5aabb8670f2bea704592e",
+      "source_pointer": "/metrics/B/industry",
+      "stage": "industry",
+      "transform": "group_neutralize(s,industry)"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "matched",
+      "metrics_digest": "c0043ee08900234bb7fd80a9566ce33afd6c5c506b4f45e6da5a6a1749d20000",
+      "source_pointer": "/metrics/B/joint",
+      "stage": "joint",
+      "transform": "cs_regression_neut(s,industry,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "matched",
+      "metrics_digest": "50e5c1afef32f406745bbff9410e9225fb67e50a223bc63816ff28e21e400067",
+      "source_pointer": "/metrics/B/raw",
+      "stage": "raw",
+      "transform": "s"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "matched",
+      "metrics_digest": "33c41490b4c1c344780711e057a43594d4ffb58cb18fdbe70b5846241e8b1f9a",
+      "source_pointer": "/metrics/B/size",
+      "stage": "size",
+      "transform": "cs_resid(s,log_size)"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "matched",
+      "metrics_digest": "6b5cff9acf0874bfd279aba4514b637be96e9f7d9cda694a5d25a3647014f75c",
+      "source_pointer": "/metrics/B/styles",
+      "stage": "styles",
+      "transform": "cs_style_neut(s,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf",
+      "mask": "unrestricted",
+      "metrics_digest": "2d711475ceb058b0bd3cd3b7050b4aedf12e975c2e84d02248bb863dda2f0346",
+      "source_pointer": "/metrics/B/unrestricted",
+      "stage": "unrestricted",
+      "transform": "s"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "complete",
+      "metrics_digest": "1769179be89fc581abc27b41b28cb2223e2ec454a99849db604dcff0027f0817",
+      "source_pointer": "/metrics/V/complete",
+      "stage": "complete",
+      "transform": "s"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "matched",
+      "metrics_digest": "6cba23bb97963e5ddfa651257a12e9e9af7bd1c22828f096d2fac442c7c064fe",
+      "source_pointer": "/metrics/V/industry",
+      "stage": "industry",
+      "transform": "group_neutralize(s,industry)"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "matched",
+      "metrics_digest": "7e4f75bcd924e0423830b049c2aa8447ef63520033c4a6bccd8d049c3df5abbf",
+      "source_pointer": "/metrics/V/joint",
+      "stage": "joint",
+      "transform": "cs_regression_neut(s,industry,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "matched",
+      "metrics_digest": "4f000beb5f74ca4559d238e4f3f586c85ae846b8fc101137f586a6501c2c9b86",
+      "source_pointer": "/metrics/V/raw",
+      "stage": "raw",
+      "transform": "s"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "matched",
+      "metrics_digest": "819fa2627d81c020bc50f633440fd340228b38a53b52697d23c89c54354e6974",
+      "source_pointer": "/metrics/V/size",
+      "stage": "size",
+      "transform": "cs_resid(s,log_size)"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "matched",
+      "metrics_digest": "8b0987fa87ef1308c6cf80ad7b1e901be0615b45b5977abc80f6bdc4458b0e43",
+      "source_pointer": "/metrics/V/styles",
+      "stage": "styles",
+      "transform": "cs_style_neut(s,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c",
+      "mask": "unrestricted",
+      "metrics_digest": "79826224d5fc821003b3ae2a85711610a85c9a6eb70fcbd3323a50a2991b9755",
+      "source_pointer": "/metrics/V/unrestricted",
+      "stage": "unrestricted",
+      "transform": "s"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "complete",
+      "metrics_digest": "1634307504be0d7f313a8f4fb66f3573522e66e2fd5050ec2aa515c2c836ccc7",
+      "source_pointer": "/metrics/R/complete",
+      "stage": "complete",
+      "transform": "s"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "matched",
+      "metrics_digest": "a8c8f751a11517312fdb8f4ae56436426ea459a9ffb556ce3fe3d9612e90aeb7",
+      "source_pointer": "/metrics/R/industry",
+      "stage": "industry",
+      "transform": "group_neutralize(s,industry)"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "matched",
+      "metrics_digest": "80a8d79e1c3aa2f220619f5ea027e1aa95244bf746cbde34fb068259c4357377",
+      "source_pointer": "/metrics/R/joint",
+      "stage": "joint",
+      "transform": "cs_regression_neut(s,industry,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "matched",
+      "metrics_digest": "59bcfae67e42e8b1fb8663a38a869fc0e05b321ca80db8af6e7ac051e45ed8a4",
+      "source_pointer": "/metrics/R/raw",
+      "stage": "raw",
+      "transform": "s"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "matched",
+      "metrics_digest": "597d8b16f69b7394763b3334af37f637753d9bce098ba51ad3713a6f42e86dcc",
+      "source_pointer": "/metrics/R/size",
+      "stage": "size",
+      "transform": "cs_resid(s,log_size)"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "matched",
+      "metrics_digest": "86613588bc314ac4e00ef60e4232f4dd0a79bac7056a4cbfe46c6447358fb116",
+      "source_pointer": "/metrics/R/styles",
+      "stage": "styles",
+      "transform": "cs_style_neut(s,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "mask": "unrestricted",
+      "metrics_digest": "00a4c9479b8ff48466e0c472c49b6d7eb8585c80191e693175087ae0e70a2034",
+      "source_pointer": "/metrics/R/unrestricted",
+      "stage": "unrestricted",
+      "transform": "s"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "complete",
+      "metrics_digest": "832d205e3e7bb040bc825b4a95c7e6e2ce210a87fd83f33ff27ea80f1edfaeae",
+      "source_pointer": "/metrics/AV/complete",
+      "stage": "complete",
+      "transform": "s"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "matched",
+      "metrics_digest": "10a6dec4ee3841449059c1824d941b10abb1dd3f4f46e1a4e8b2892320db6be4",
+      "source_pointer": "/metrics/AV/industry",
+      "stage": "industry",
+      "transform": "group_neutralize(s,industry)"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "matched",
+      "metrics_digest": "a9c0ed482e1f9ebd50093d83926e5f25a499500ff7f290559859907c0f74df91",
+      "source_pointer": "/metrics/AV/joint",
+      "stage": "joint",
+      "transform": "cs_regression_neut(s,industry,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "matched",
+      "metrics_digest": "057b270c43437f26f63cb95526c638f3406d530567ceac6e77b9f366889161c2",
+      "source_pointer": "/metrics/AV/raw",
+      "stage": "raw",
+      "transform": "s"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "matched",
+      "metrics_digest": "9db80d9bd9a203ee87c396d4e21136f50a190659d27961964acfdd38a940cdc3",
+      "source_pointer": "/metrics/AV/size",
+      "stage": "size",
+      "transform": "cs_resid(s,log_size)"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "matched",
+      "metrics_digest": "f80b38f14bb5b076580ff9abc2cde06428e68f5f732c5d45cd3078626cf74f51",
+      "source_pointer": "/metrics/AV/styles",
+      "stage": "styles",
+      "transform": "cs_style_neut(s,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "mask": "unrestricted",
+      "metrics_digest": "ca488217002f9b4bc29e5a3521de22d3403f7f8f2ecaecc4e9d30ec3c97ea72f",
+      "source_pointer": "/metrics/AV/unrestricted",
+      "stage": "unrestricted",
+      "transform": "s"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "complete",
+      "metrics_digest": "caf5f2476802abc1b16d6653acf8939ffb3eb523f2b45807a2f3402fde8f852a",
+      "source_pointer": "/metrics/cap02/complete",
+      "stage": "complete",
+      "transform": "s"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "matched",
+      "metrics_digest": "94398ff3b51ee7e156393de07b0bc27975a6401a4ee84652e69a6868f65a08f1",
+      "source_pointer": "/metrics/cap02/industry",
+      "stage": "industry",
+      "transform": "group_neutralize(s,industry)"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "matched",
+      "metrics_digest": "41a3f3cf060aed001fe735b99281116999b138f3c2a92d910a3a107468f2da9d",
+      "source_pointer": "/metrics/cap02/joint",
+      "stage": "joint",
+      "transform": "cs_regression_neut(s,industry,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "matched",
+      "metrics_digest": "56c63c4f00249e4503de681a12e4dab08296ec98ea9147bebb358a2789c169ec",
+      "source_pointer": "/metrics/cap02/raw",
+      "stage": "raw",
+      "transform": "s"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "matched",
+      "metrics_digest": "1b4d183f75ac8bbff479eff9ad24ed56e65947aa2a75cdf1bc24bed2a2de02c3",
+      "source_pointer": "/metrics/cap02/size",
+      "stage": "size",
+      "transform": "cs_resid(s,log_size)"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "matched",
+      "metrics_digest": "15a6a8a271f918417d71454b3d24709a4f66e0fcc5b8c0ec903a4a94f62cf8ae",
+      "source_pointer": "/metrics/cap02/styles",
+      "stage": "styles",
+      "transform": "cs_style_neut(s,log_size,beta60,vol20,log_amount20)"
+    },
+    {
+      "formula_id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "mask": "unrestricted",
+      "metrics_digest": "2500a1e613ad55a41217dcd7178fd0fb0d57d3b8364b2368c3b62f79a5cb0ac9",
+      "source_pointer": "/metrics/cap02/unrestricted",
+      "stage": "unrestricted",
+      "transform": "s"
+    }
+  ],
+  "factors": {
+    "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c": {
+      "alias": "V",
+      "dimension": [
+        0,
+        0
+      ],
+      "family": "relative_volume",
+      "fields": [
+        "volume"
+      ],
+      "formula": "cs_rank(safe_div(volume,ts_mean(volume,20)))",
+      "history": 19,
+      "requires_full_history": false,
+      "tree": {
+        "args": [
+          {
+            "args": [
+              {
+                "field": "volume"
+              },
+              {
+                "args": [
+                  {
+                    "field": "volume"
+                  },
+                  20
+                ],
+                "op": "ts_mean",
+                "version": 1
+              }
+            ],
+            "op": "safe_div",
+            "version": 1
+          }
+        ],
+        "op": "cs_rank",
+        "version": 1
+      }
+    },
+    "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa": {
+      "alias": "AV",
+      "dimension": [
+        0,
+        0
+      ],
+      "family": "reversal_volume",
+      "fields": [
+        "close",
+        "volume"
+      ],
+      "formula": "cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20))",
+      "history": 19,
+      "requires_full_history": false,
+      "tree": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "field": "close"
+                      },
+                      3
+                    ],
+                    "op": "delta",
+                    "version": 1
+                  }
+                ],
+                "op": "neg",
+                "version": 1
+              }
+            ],
+            "op": "cs_rank",
+            "version": 1
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "field": "volume"
+                  },
+                  {
+                    "args": [
+                      {
+                        "field": "volume"
+                      },
+                      20
+                    ],
+                    "op": "ts_mean",
+                    "version": 1
+                  }
+                ],
+                "op": "safe_div",
+                "version": 1
+              }
+            ],
+            "op": "cs_rank",
+            "version": 1
+          }
+        ],
+        "op": "mul",
+        "version": 1
+      }
+    },
+    "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182": {
+      "alias": "R",
+      "dimension": [
+        0,
+        0
+      ],
+      "family": "reversal_location",
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "formula": "mul(cs_rank(neg(delta(close,3))),cs_rank(neg(ts_mean(close_location(high,low,close),3))))",
+      "history": 3,
+      "requires_full_history": false,
+      "tree": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "field": "close"
+                      },
+                      3
+                    ],
+                    "op": "delta",
+                    "version": 1
+                  }
+                ],
+                "op": "neg",
+                "version": 1
+              }
+            ],
+            "op": "cs_rank",
+            "version": 1
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "field": "high"
+                          },
+                          {
+                            "field": "low"
+                          },
+                          {
+                            "field": "close"
+                          }
+                        ],
+                        "op": "close_location",
+                        "version": 1
+                      },
+                      3
+                    ],
+                    "op": "ts_mean",
+                    "version": 1
+                  }
+                ],
+                "op": "neg",
+                "version": 1
+              }
+            ],
+            "op": "cs_rank",
+            "version": 1
+          }
+        ],
+        "op": "mul",
+        "version": 1
+      }
+    },
+    "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66": {
+      "alias": "cap02",
+      "dimension": [
+        0,
+        0
+      ],
+      "family": "reversal_volume",
+      "fields": [
+        "close",
+        "volume"
+      ],
+      "formula": "delta_cap(cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20)), 0.02)",
+      "history": 19,
+      "requires_full_history": true,
+      "tree": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "field": "close"
+                          },
+                          3
+                        ],
+                        "op": "delta",
+                        "version": 1
+                      }
+                    ],
+                    "op": "neg",
+                    "version": 1
+                  }
+                ],
+                "op": "cs_rank",
+                "version": 1
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "field": "volume"
+                      },
+                      {
+                        "args": [
+                          {
+                            "field": "volume"
+                          },
+                          20
+                        ],
+                        "op": "ts_mean",
+                        "version": 1
+                      }
+                    ],
+                    "op": "safe_div",
+                    "version": 1
+                  }
+                ],
+                "op": "cs_rank",
+                "version": 1
+              }
+            ],
+            "op": "mul",
+            "version": 1
+          },
+          0.02
+        ],
+        "op": "delta_cap",
+        "version": 1
+      }
+    },
+    "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf": {
+      "alias": "B",
+      "dimension": [
+        0,
+        0
+      ],
+      "family": "close_location",
+      "fields": [
+        "close",
+        "high",
+        "low"
+      ],
+      "formula": "cs_rank(neg(ts_mean(close_location(high,low,close),3)))",
+      "history": 2,
+      "requires_full_history": false,
+      "tree": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "field": "high"
+                      },
+                      {
+                        "field": "low"
+                      },
+                      {
+                        "field": "close"
+                      }
+                    ],
+                    "op": "close_location",
+                    "version": 1
+                  },
+                  3
+                ],
+                "op": "ts_mean",
+                "version": 1
+              }
+            ],
+            "op": "neg",
+            "version": 1
+          }
+        ],
+        "op": "cs_rank",
+        "version": 1
+      }
+    },
+    "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b": {
+      "alias": "A",
+      "dimension": [
+        0,
+        0
+      ],
+      "family": "price_reversal",
+      "fields": [
+        "close"
+      ],
+      "formula": "cs_rank(neg(delta(close,3)))",
+      "history": 3,
+      "requires_full_history": false,
+      "tree": {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "field": "close"
+                  },
+                  3
+                ],
+                "op": "delta",
+                "version": 1
+              }
+            ],
+            "op": "neg",
+            "version": 1
+          }
+        ],
+        "op": "cs_rank",
+        "version": 1
+      }
+    }
+  },
+  "format": "seed-preview@1",
+  "nodes": {
+    "184d8711db432d1b8eb4f28b2a281e56d0fa701d7ff866573941fa239ae27e72": {
+      "field": "low"
+    },
+    "28d361c1337c7adc9252d233d2399cdb5e372fc82017ee3559f1253d3e660513": {
+      "contract": "92e1e7f7e05642b7c316411e62f18997f57a064527825ad8c70da3e174360deb",
+      "inputs": [
+        "876111cf2b1171f442ba88efb0e3dc4fcc12fd479938707276bec78f70767b3e",
+        "b40dd86306f35fb871e32c8795e424b4a6bf99a0197717a565db637daf8515d7"
+      ],
+      "operator": [
+        "safe_div",
+        1
+      ]
+    },
+    "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c": {
+      "contract": "1d9994b57cb47ab413cbe3c593cc722dbacc37bd1f225a8d03a2168172c3fb39",
+      "inputs": [
+        "28d361c1337c7adc9252d233d2399cdb5e372fc82017ee3559f1253d3e660513"
+      ],
+      "operator": [
+        "cs_rank",
+        1
+      ]
+    },
+    "3956ff1a77fe51c623365dc4b8406625975c8565c811b0146c89f3de2c2d5ef8": {
+      "contract": "f737e7b410a1ab32f2814b22077f72ff384804008ec68e641a782bf6a687eb71",
+      "inputs": [
+        "44fbc362914d7f2df8bd64ced5779fa9b0d0e72a07e81de61ccbe417a3606471",
+        "83cb2f4ff3371110f3fb724675a14836ca2074294a1b8359fab0dd74978ef3a0"
+      ],
+      "operator": [
+        "ts_mean",
+        1
+      ]
+    },
+    "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa": {
+      "contract": "e8f613e5fc56a8eb50036fb83a464b6359373d7411f9cb8f17aa187e4fe0601e",
+      "inputs": [
+        "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+        "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c"
+      ],
+      "operator": [
+        "mul",
+        1
+      ]
+    },
+    "42ce09f91da8c091140dfd81381519c4fc77d412db70f9b54d2ad129062feef0": {
+      "value": 20
+    },
+    "44fbc362914d7f2df8bd64ced5779fa9b0d0e72a07e81de61ccbe417a3606471": {
+      "contract": "46b6655ff3c4f12d7e238d0fc8fd9b1653b097c9993c8d88d421eba213cf9d72",
+      "inputs": [
+        "6d728633a96b9bd9d5b9c5a687976f82b57bc4d052fa62e3e44d484f795f2724",
+        "184d8711db432d1b8eb4f28b2a281e56d0fa701d7ff866573941fa239ae27e72",
+        "ee446e96af74f25e1f1b8377e5b299e5a304a8b64de75a07ff06486bec4d597c"
+      ],
+      "operator": [
+        "close_location",
+        1
+      ]
+    },
+    "4ec65e5412b67de4913a0fb773bdf04e9ee385654d22cb9d12962d0d13627553": {
+      "contract": "ce3f033aeb5c4b8f117a6f06bd46beb759fa28c9322323291cb66acdfedf5519",
+      "inputs": [
+        "ee446e96af74f25e1f1b8377e5b299e5a304a8b64de75a07ff06486bec4d597c",
+        "83cb2f4ff3371110f3fb724675a14836ca2074294a1b8359fab0dd74978ef3a0"
+      ],
+      "operator": [
+        "delta",
+        1
+      ]
+    },
+    "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182": {
+      "contract": "e8f613e5fc56a8eb50036fb83a464b6359373d7411f9cb8f17aa187e4fe0601e",
+      "inputs": [
+        "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+        "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf"
+      ],
+      "operator": [
+        "mul",
+        1
+      ]
+    },
+    "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66": {
+      "contract": "8df4bb3667505c0b8c6e0cbaacd1efbdbe143a7b513189f5091ce2f886b4d1f0",
+      "inputs": [
+        "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+        "bb08003a8cc060e77ab6ad96b086c2c9c805dc73f330b12ca3ab319b627c52e5"
+      ],
+      "operator": [
+        "delta_cap",
+        1
+      ]
+    },
+    "6d728633a96b9bd9d5b9c5a687976f82b57bc4d052fa62e3e44d484f795f2724": {
+      "field": "high"
+    },
+    "83cb2f4ff3371110f3fb724675a14836ca2074294a1b8359fab0dd74978ef3a0": {
+      "value": 3
+    },
+    "876111cf2b1171f442ba88efb0e3dc4fcc12fd479938707276bec78f70767b3e": {
+      "field": "volume"
+    },
+    "9c068ce207ffb43a56dcb3e8b224b7bc87b4b77d9b5e6254d7ccc599d0989b11": {
+      "contract": "8b84aa99dd0965781060b866b7321f638ac18c8922cf513334370ea2e363b798",
+      "inputs": [
+        "3956ff1a77fe51c623365dc4b8406625975c8565c811b0146c89f3de2c2d5ef8"
+      ],
+      "operator": [
+        "neg",
+        1
+      ]
+    },
+    "b40dd86306f35fb871e32c8795e424b4a6bf99a0197717a565db637daf8515d7": {
+      "contract": "f737e7b410a1ab32f2814b22077f72ff384804008ec68e641a782bf6a687eb71",
+      "inputs": [
+        "876111cf2b1171f442ba88efb0e3dc4fcc12fd479938707276bec78f70767b3e",
+        "42ce09f91da8c091140dfd81381519c4fc77d412db70f9b54d2ad129062feef0"
+      ],
+      "operator": [
+        "ts_mean",
+        1
+      ]
+    },
+    "bb08003a8cc060e77ab6ad96b086c2c9c805dc73f330b12ca3ab319b627c52e5": {
+      "value": 0.02
+    },
+    "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf": {
+      "contract": "1d9994b57cb47ab413cbe3c593cc722dbacc37bd1f225a8d03a2168172c3fb39",
+      "inputs": [
+        "9c068ce207ffb43a56dcb3e8b224b7bc87b4b77d9b5e6254d7ccc599d0989b11"
+      ],
+      "operator": [
+        "cs_rank",
+        1
+      ]
+    },
+    "ee446e96af74f25e1f1b8377e5b299e5a304a8b64de75a07ff06486bec4d597c": {
+      "field": "close"
+    },
+    "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b": {
+      "contract": "1d9994b57cb47ab413cbe3c593cc722dbacc37bd1f225a8d03a2168172c3fb39",
+      "inputs": [
+        "fd7333dde6b09fa0b0a316d30e32ef2453964ee27cc37b7f28a6738015c75b78"
+      ],
+      "operator": [
+        "cs_rank",
+        1
+      ]
+    },
+    "fd7333dde6b09fa0b0a316d30e32ef2453964ee27cc37b7f28a6738015c75b78": {
+      "contract": "8b84aa99dd0965781060b866b7321f638ac18c8922cf513334370ea2e363b798",
+      "inputs": [
+        "4ec65e5412b67de4913a0fb773bdf04e9ee385654d22cb9d12962d0d13627553"
+      ],
+      "operator": [
+        "neg",
+        1
+      ]
+    }
+  },
+  "profile": "1.4",
+  "purpose": "development_only",
+  "relations": [
+    {
+      "basis": "reconstructed_from_formula",
+      "child": "4f8946477cfe75635a02c37964378f563c57f420394bdd8414812adbcaba5182",
+      "chronology_known": false,
+      "op": "mul",
+      "parents": [
+        "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+        "c6e7b817f0b835ad387f48e2243b4be10d7ff3e4e5660c7add117a574f3ce1bf"
+      ]
+    },
+    {
+      "basis": "reconstructed_from_formula",
+      "child": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+      "chronology_known": false,
+      "op": "mul",
+      "parents": [
+        "f43bc650ff91f7a5b0451d0791995791693a4890a439009afe6be0036c231f2b",
+        "35db51e8100ec6f8e56f7e4dc7bfe971330c7c4702a8e9144a4b1b6b288c919c"
+      ]
+    },
+    {
+      "basis": "reconstructed_from_formula",
+      "child": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+      "chronology_known": false,
+      "op": "delta_cap",
+      "parents": [
+        "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa"
+      ]
+    }
+  ],
+  "snapshot": "a0fbdd228e6d63c9c68a0d0cf9f962fc2dc791187db9491798750d992467e1d5",
+  "source": "reports/neutral_v1.json",
+  "source_sha256": "2a7ca0b892d1a1747233c33fd19bbf04ddb2fbf782148471386a9286d856bdb0"
+}

@@ -1,0 +1,218 @@
+{
+  "version": "cn-six@1",
+  "experiment": "a9a1cec93caeddb89e102e4ae79294ceb593eab6d39a4a331805d029da7fe20f",
+  "status": "development_only",
+  "data_cutoff": "2025-12-31",
+  "last_signal": "2025-12-29",
+  "snapshot": "a0fbdd228e6d63c9c68a0d0cf9f962fc2dc791187db9491798750d992467e1d5",
+  "control": {
+    "formula": "delta_cap(cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20)), 0.02)",
+    "id": "5b8c6b3873300c3980a360cd2759494b4253033570ac2a0dff4ad2deb90b1a66",
+    "history": 19,
+    "external_history": 0,
+    "full_history": true
+  },
+  "cohorts": {
+    "S1": [
+      {
+        "role": "reversal",
+        "alias": "AV",
+        "formula": "cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20))",
+        "id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+        "history": 19,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "trend",
+        "alias": "MOM60_5",
+        "formula": "cs_rank(delay(close,5)/delay(close,60))",
+        "id": "fdc4e5d65f9fd7699b9cec35fc6a8f73495fc6b188afc11a0863c7be72ea3373",
+        "history": 60,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "timing",
+        "alias": "GAP",
+        "formula": "cs_rank(1-open/delay(close,1))",
+        "id": "3680b43387daba9a7495c672ad78074165114933553256e02a5911a683acc768",
+        "history": 1,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "candle",
+        "alias": "KLOW2",
+        "formula": "cs_rank((minimum(open,close)-low)/(high-low))",
+        "id": "254b242ffd868a14792f15ae80eebc38bfc96af45af3abeceb1bd14b986b4a95",
+        "history": 0,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "volume",
+        "alias": "CORD20",
+        "formula": "cs_rank(-ts_corr(returns,log(1+volume/delay(volume,1)),20))",
+        "id": "5102ebf78c6d33bf8c2092e97b12a22f45181f5ce4990c4409b026ff30834d48",
+        "history": 20,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "risk",
+        "alias": "ILLIQ20",
+        "formula": "cs_rank(ts_mean(abs(returns)/amount,20))",
+        "id": "cc5863d187bf054fe922e066faba152087135186f9ca679f45cb2b9cac24c5ea",
+        "history": 20,
+        "external_history": 0,
+        "full_history": false
+      }
+    ],
+    "S2": [
+      {
+        "role": "reversal",
+        "alias": "AV",
+        "formula": "cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20))",
+        "id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+        "history": 19,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "trend",
+        "alias": "MOM60_5",
+        "formula": "cs_rank(delay(close,5)/delay(close,60))",
+        "id": "fdc4e5d65f9fd7699b9cec35fc6a8f73495fc6b188afc11a0863c7be72ea3373",
+        "history": 60,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "timing",
+        "alias": "CN08",
+        "title": "隔夜日内联动",
+        "family": "timing",
+        "formula": "cs_rank(ts_corr(overnight_return,intraday_return,20))",
+        "source": "hs300-local@1",
+        "channel": "continuous",
+        "id": "ace228ef1ae7d8d69372e58983577516e364ee6a87e7b85bd8a1e2a3c5dbff0d",
+        "history": 19,
+        "external_history": 1,
+        "full_history": false
+      },
+      {
+        "role": "candle",
+        "alias": "CN12",
+        "title": "GTJA 002 收盘位置变化",
+        "family": "candle",
+        "formula": "-delta(((close-low)-(high-close))/(high-low),1)",
+        "source": "GTJA/2",
+        "channel": "continuous",
+        "id": "74320bd3e5c026f5bd67ac73e7f482f9ca01a380d9b957f4c66e2582a673c920",
+        "history": 1,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "volume",
+        "alias": "CN11",
+        "title": "GTJA 001 量价背离",
+        "family": "price_volume",
+        "formula": "-ts_corr(cs_rank(delta(log_volume,1)),cs_rank(intraday_return),6)",
+        "source": "GTJA/1",
+        "channel": "continuous",
+        "id": "14f4437ee4d87191c07e52a0af2a8084d309e31a95b548fc583172d7f3ed6d75",
+        "history": 6,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "risk",
+        "alias": "CN02",
+        "title": "换手稳定性",
+        "family": "turnover",
+        "formula": "cs_rank(-ts_std(turnover,20))",
+        "source": "hs300-local@1",
+        "channel": "continuous",
+        "id": "a5715dec337a5c5a78e637ab898156e4e9ecb805f67a26d83ceb727aadd5ae6f",
+        "history": 19,
+        "external_history": 0,
+        "full_history": false
+      }
+    ],
+    "S3": [
+      {
+        "role": "reversal",
+        "alias": "AV",
+        "formula": "cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20))",
+        "id": "428d1ec8c6b236a7dea375a69e100c95efde27924f7a816c994e70bbaabf70fa",
+        "history": 19,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "trend",
+        "alias": "MOM60_5",
+        "formula": "cs_rank(delay(close,5)/delay(close,60))",
+        "id": "fdc4e5d65f9fd7699b9cec35fc6a8f73495fc6b188afc11a0863c7be72ea3373",
+        "history": 60,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "timing",
+        "alias": "CN08",
+        "title": "隔夜日内联动",
+        "family": "timing",
+        "formula": "cs_rank(ts_corr(overnight_return,intraday_return,20))",
+        "source": "hs300-local@1",
+        "channel": "continuous",
+        "id": "ace228ef1ae7d8d69372e58983577516e364ee6a87e7b85bd8a1e2a3c5dbff0d",
+        "history": 19,
+        "external_history": 1,
+        "full_history": false
+      },
+      {
+        "role": "candle",
+        "alias": "CN12",
+        "title": "GTJA 002 收盘位置变化",
+        "family": "candle",
+        "formula": "-delta(((close-low)-(high-close))/(high-low),1)",
+        "source": "GTJA/2",
+        "channel": "continuous",
+        "id": "74320bd3e5c026f5bd67ac73e7f482f9ca01a380d9b957f4c66e2582a673c920",
+        "history": 1,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "volume",
+        "alias": "CN11",
+        "title": "GTJA 001 量价背离",
+        "family": "price_volume",
+        "formula": "-ts_corr(cs_rank(delta(log_volume,1)),cs_rank(intraday_return),6)",
+        "source": "GTJA/1",
+        "channel": "continuous",
+        "id": "14f4437ee4d87191c07e52a0af2a8084d309e31a95b548fc583172d7f3ed6d75",
+        "history": 6,
+        "external_history": 0,
+        "full_history": false
+      },
+      {
+        "role": "risk",
+        "alias": "CN02",
+        "title": "换手稳定性",
+        "family": "turnover",
+        "formula": "cs_rank(-ts_std(turnover,20))",
+        "source": "hs300-local@1",
+        "channel": "continuous",
+        "id": "a5715dec337a5c5a78e637ab898156e4e9ecb805f67a26d83ceb727aadd5ae6f",
+        "history": 19,
+        "external_history": 0,
+        "full_history": false
+      }
+    ]
+  },
+  "identity": "0e15e71eaff52e1e0ed3c63c4f56d15c225685456d90561c7edf9171e6c07281"
+}

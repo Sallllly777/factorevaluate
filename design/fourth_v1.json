@@ -1,0 +1,50 @@
+{
+  "version": "cn-4d@1",
+  "sample": "historical_only",
+  "seed": 0,
+  "anchor": "mix(cap02,CORD20/10,0.2)",
+  "fee": 5,
+  "arms": [
+    "full",
+    "no_memory",
+    "no_weight",
+    "no_structure"
+  ],
+  "proposal": "whitelist@1",
+  "actions": {
+    "decay": [
+      3,
+      5,
+      10
+    ],
+    "weight": [
+      0.05,
+      0.1
+    ],
+    "structure": [
+      "cs_style_neut"
+    ]
+  },
+  "min_coverage": 0.8,
+  "execution": {
+    "band": 0.05,
+    "vol_window": 20,
+    "max_size": 1
+  },
+  "gate": {
+    "drawdown_ratio": 1.2,
+    "industry_l1_add": 0.1,
+    "style_abs_add": 0.15,
+    "style_missing": 0.01
+  },
+  "budget": {
+    "expressions": 24,
+    "accounts": 6,
+    "model_calls": 0,
+    "tokens": 0,
+    "micro_cny": 0
+  },
+  "scoring": "delta_rank_ic, screen_exposure_first, lower_target_turnover_on_tie",
+  "challenge": "positive_train_and_beat_parent_and_fixed_with_risk_caps",
+  "confirmation": "pending"
+}

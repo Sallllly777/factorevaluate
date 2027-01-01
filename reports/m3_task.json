@@ -1,0 +1,63 @@
+{
+  "snapshot": "a0fbdd228e6d63c9c68a0d0cf9f962fc2dc791187db9491798750d992467e1d5",
+  "fields": {
+    "open": "price",
+    "high": "price",
+    "low": "price",
+    "close": "price",
+    "volume": "shares",
+    "amount": "money",
+    "industry": "group",
+    "log_size": "ratio",
+    "beta60": "ratio",
+    "vol20": "ratio",
+    "log_amount20": "ratio",
+    "returns": {
+      "adjustment": "dynamic_qfq",
+      "basis": "unadjusted",
+      "history": 1,
+      "inputs": [
+        "close"
+      ],
+      "source": "baostock",
+      "unit": "ratio",
+      "version": 1
+    },
+    "daily_vwap_proxy": {
+      "adjustment": "dynamic_qfq",
+      "basis": "unadjusted",
+      "history": 0,
+      "inputs": [
+        "amount",
+        "volume",
+        "high",
+        "low"
+      ],
+      "source": "baostock",
+      "unit": "price",
+      "version": 1
+    }
+  },
+  "start": "2022-04-07",
+  "end": "2025-12-29",
+  "data_cutoff": "2025-12-31",
+  "budget": {
+    "screen": 24,
+    "validation_accounts": 6,
+    "expression_per_arm": 24,
+    "accounts_per_arm": 6,
+    "model_calls": 0,
+    "tokens": 0
+  },
+  "cost_bp": 5,
+  "universe": "hs300-frozen-exposure@2",
+  "baseline": "cap02@1",
+  "split": "purged-expanding-24H1-24H2-25@1",
+  "profile": "1.4",
+  "market": "CN",
+  "timezone": "Asia/Shanghai",
+  "frequency": "day",
+  "prices": "dynamic_qfq",
+  "policy": "no_st",
+  "execution": "close_t/open_t+1/open_t+2"
+}

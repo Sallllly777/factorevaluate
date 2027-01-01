@@ -1,6 +1,7 @@
 {
-  "version": "6E.1",
+  "version": "7E",
   "experiments": {
+    "7E": {"title":"长仓组合与交易成本","inputs":"research/7e/ledger.json","scope":"7 个历史区间、8 个决策时点、5 轮重复。首页进入长仓组合与成本。","unit":"百万元模拟账户 · 净损益（元）","parent":"历史经验、缺陷诊断与混合生成"},
     "6D.2": {"title":"实时结构生成与离线复算","inputs":"2025 rank panel","scope":"36 个父本 × 四组 × 每组 6 候选","unit":"bp","parent":"6D + DeepSeek Flash"},
     "6D": {
       "title": "浏览器新研究任务",

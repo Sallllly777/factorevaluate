@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "index": "000300.SH",
+  "checked_on": "2026-12-26",
+  "basis": "BaoStock query_hs300_stocks updateDate, 2022-01-04 to 2025-12-31",
+  "semantics": "以下为修正供应商特定区间的差分。effective 含当天，until 不含当天，两者针对供应商成分掩码。status=verified 表示历史名单已交叉核对。announcement 是指数公告日，缺原始日期时为 null。evidence_date 为作出修正所依赖的资料中最晚公开日，保守模式仅在该日之后的交易日应用。区间外恢复供应商掩码。",
+  "events": [
+    {
+      "id": "dec2021-rebalance",
+      "announcement": "2021-11-26",
+      "effective": "2021-12-13",
+      "until": "2022-01-17",
+      "evidence_date": "2021-12-09",
+      "add": [
+        "SH600905",
+        "SH601728",
+        "SH601865",
+        "SH601868",
+        "SH601898",
+        "SH601966",
+        "SH603260",
+        "SH603486",
+        "SH605499",
+        "SH688561",
+        "SH688599",
+        "SH688981",
+        "SZ000301",
+        "SZ002064",
+        "SZ002459",
+        "SZ002466",
+        "SZ002568",
+        "SZ002709",
+        "SZ002791",
+        "SZ300316",
+        "SZ300750",
+        "SZ300759",
+        "SZ300760",
+        "SZ300782",
+        "SZ300866",
+        "SZ300888",
+        "SZ300896",
+        "SZ300999"
+      ],
+      "remove": [
+        "SH600118",
+        "SH600233",
+        "SH600299",
+        "SH600340",
+        "SH600482",
+        "SH600521",
+        "SH600522",
+        "SH600703",
+        "SH600705",
+        "SH601077",
+        "SH601555",
+        "SH601727",
+        "SH601872",
+        "SZ000656",
+        "SZ000728",
+        "SZ000860",
+        "SZ002153",
+        "SZ002384",
+        "SZ002456",
+        "SZ002463",
+        "SZ002508",
+        "SZ002558",
+        "SZ002673",
+        "SZ002739",
+        "SZ002773",
+        "SZ002939",
+        "SZ002945",
+        "SZ300136"
+      ],
+      "status": "verified",
+      "sources": [
+        "https://www.cnfin.com/kx/detail/20211126/3467213_1.html",
+        "https://www.htfc.com/wz_upload/png_upload/20211209/163900625821236d931.pdf#page=3"
+      ],
+      "note": "2021-12-10 收市后生效。华泰期货研究院 2021-12-09 专题报告表 3 列出 28 进 28 出，逐股核对与 2022-01-17 供应商变动一致。样本内仅覆盖 2022-01-04 至 01-14。"
+    },
+    {
+      "id": "dec2022-rebalance",
+      "announcement": "2022-11-25",
+      "effective": "2022-12-12",
+      "until": "2023-03-20",
+      "evidence_date": "2023-03-31",
+      "add": [
+        "SH600039",
+        "SH600233",
+        "SH600674",
+        "SH600803",
+        "SH600884",
+        "SH601615",
+        "SH601689",
+        "SH605117",
+        "SH688187",
+        "SH688303",
+        "SZ000723",
+        "SZ000733",
+        "SZ002180",
+        "SZ002756",
+        "SZ300769"
+      ],
+      "remove": [
+        "SH600161",
+        "SH600352",
+        "SH600489",
+        "SH600655",
+        "SH601825",
+        "SH601916",
+        "SH603087",
+        "SH603160",
+        "SZ000066",
+        "SZ000703",
+        "SZ002568",
+        "SZ002607",
+        "SZ002791",
+        "SZ300003",
+        "SZ300866"
+      ],
+      "status": "verified",
+      "sources": [
+        "https://www.cnfin.com/gs-lb/detail/20221125/3752600_1.html",
+        "https://www.cs.com.cn/gppd/gsyj/202211/t20221125_6310359.html",
+        "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2023-03-31/510300_20230331_TLSG.pdf#page=181"
+      ],
+      "note": "2022-12-09 收市后调整。按 2022-11-25 同期记录的日期和华泰柏瑞沪深300ETF 2022 年报 §8.3.1 指数投资 300 个代码核对，证券集合与 2023-03-20 供应商版本逐股一致，15 进 15 出。未取得当时完整原始公告附件，只用于事后对照。"
+    },
+    {
+      "id": "haitong-delisting",
+      "announcement": "2025-02-06",
+      "effective": "2025-03-04",
+      "until": "2025-03-10",
+      "evidence_date": "2025-02-25",
+      "add": [
+        "SH601058"
+      ],
+      "remove": [
+        "SH600837"
+      ],
+      "status": "verified",
+      "sources": [
+        "https://finance.sina.cn/2025-02-19/detail-inekypam5031208.d.html?vt=4",
+        "https://static.cninfo.com.cn/finalpage/2025-02-25/1222638580.PDF"
+      ],
+      "note": "中信证券研究 2025-02-19 引述 02-06 中证公告，海通证券退市日起改纳赛轮轮胎。海通证券 02-25 公告确认 A 股终止上市日为 03-04。"
+    },
+    {
+      "id": "csic-revert-early-switch",
+      "announcement": null,
+      "effective": "2025-08-18",
+      "until": "2025-08-25",
+      "evidence_date": "2025-09-08",
+      "add": [
+        "SH601989"
+      ],
+      "remove": [
+        "SH601298"
+      ],
+      "status": "verified",
+      "sources": [
+        "https://static.cninfo.com.cn/finalpage/2025-09-04/1224636675.PDF",
+        "https://finance.sina.com.cn/stock/relnews/hk/2025-09-08/doc-infpuftn6264331.shtml",
+        "https://www.itdcw.com/uploads/file/20250603/1748931876609103.pdf#page=6"
+      ],
+      "note": "仅撤回供应商提前一周更换成员的记录。青岛港披露首次纳入为 09-05，中国重工在 08-18 至 08-22 仍停牌，恢复成分资格不等于有权成交。缺指数原公告发布时间，依据事后披露，仅用于历史对照。"
+    },
+    {
+      "id": "csic-delisting",
+      "announcement": null,
+      "effective": "2025-09-05",
+      "until": "2025-09-08",
+      "evidence_date": "2025-09-08",
+      "add": [
+        "SH601298"
+      ],
+      "remove": [
+        "SH601989"
+      ],
+      "status": "verified",
+      "sources": [
+        "https://static.cninfo.com.cn/finalpage/2025-09-04/1224636675.PDF",
+        "https://finance.sina.com.cn/stock/relnews/hk/2025-09-08/doc-infpuftn6264331.shtml",
+        "https://www.itdcw.com/uploads/file/20250603/1748931876609103.pdf#page=6"
+      ],
+      "note": "中国重工公告确认 09-05 退市，青岛港 09-08 发布消息确认 09-05 首次纳入。6 月沪深300备选名单第一名为青岛港。缺指数原公告发布时间，依据事后披露，仅用于历史对照。"
+    }
+  ],
+  "audit_only": [
+    {
+      "date": "2022-03-31",
+      "url": "https://www.sse.com.cn/disclosure/fund/announcement/c/new/2022-03-31/510300_20220331_2_q8W7xQBl.pdf",
+      "note": "华泰柏瑞沪深300ETF 2021 年报 §8.3.1 指数投资的 300 个代码与供应商 2022-01-17 版本一致。该年报不参与 2021 年末调样的时点判定。"
+    }
+  ],
+  "unresolved": [
+    "2022-12-12 生效调样仍需中证指数当时发布的完整调入调出附件以验证可用时点。",
+    "2025 年中国重工与青岛港的临时调样需要原始指数调整公告的发布日期与附件。",
+    "其余日期以供应商历史记录为准，尚未逐日对照中证指数官方成分。"
+  ]
+}

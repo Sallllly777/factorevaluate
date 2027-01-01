@@ -1,0 +1,11 @@
+{
+  "request_id": "manual-AV-cap-005-v1",
+  "alias": "cap05",
+  "family": "reversal_volume",
+  "formula": "delta_cap(cs_rank(-delta(close,3)) * cs_rank(volume / ts_mean(volume,20)), 0.05)",
+  "origin": "human",
+  "reason": "Test a wider daily score cap in the matched universe",
+  "parents": ["cap02"],
+  "edit": "change_parameter",
+  "path": [1]
+}
